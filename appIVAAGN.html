@@ -223,7 +223,7 @@ label.radio input{accent-color:var(--amber);margin-right:8px}
 <body>
 <div class="wrap">
 <header>
-  <h1>Gestión Fiscal <span>Notarial</span> · AEAT <span style="font-size:13px;font-weight:600;color:var(--dim);vertical-align:middle;border:1px solid var(--border2);border-radius:20px;padding:2px 10px;margin-left:6px">v3.4</span></h1>
+  <h1>Gestión Fiscal <span>Notarial</span> · AEAT <span style="font-size:13px;font-weight:600;color:var(--dim);vertical-align:middle;border:1px solid var(--border2);border-radius:20px;padding:2px 10px;margin-left:6px">v3.5</span></h1>
   <div class="sub">Modelo 303 (IVA soportado y repercutido) · Modelo 130 (ingresos y gastos IRPF)
     <span style="display:inline-flex;gap:8px;margin-left:14px;vertical-align:middle">
       <button id="btnBackup" title="Descargar una copia de seguridad de configuración e historiales" style="padding:5px 12px;font-size:12px">💾 Copia de seguridad</button>
@@ -982,6 +982,16 @@ function resumirREP(lineas) {
 // ============ MODELO 130 — informe "Fiscal Gastos" ============
 // Gasto computable = B. Imponible + Base exenta de las series incluidas.
 
+// v3.5: informes sin cabeceras «Serie:» → la serie va en el nº de factura («FGA/…»).
+// Sin letra inicial (o sin número) = gasto sin factura: comisiones bancarias, nóminas, Seguridad Social…
+// Si empieza por letras pero no tiene forma de serie, queda sin identificar ('¿?') y se avisa.
+function serieDeNumero(nfact) {
+  const t = String(nfact || '').trim().toUpperCase();
+  if (!/^[A-ZÁÉÍÓÚÜÑ]/.test(t)) return 'Gastos sin factura';
+  const m = t.match(/^([A-ZÁÉÍÓÚÜÑ]{1,6})\s*(?:[\/\-.]|\d)/);
+  return m ? m[1] : '¿?';
+}
+
 function parseFiscalGastos(workbook, seriesIncluidas, seriesExcluidas) {
   const ws = workbook.Sheets[workbook.SheetNames[0]];
   const rows = XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: null });
@@ -1055,10 +1065,11 @@ function parseFiscalGastos(workbook, seriesIncluidas, seriesExcluidas) {
     // fila de datos: B. Imponible y Base exenta numéricos, con fecha
     if (!isNum(r[cols.bi]) || !isNum(r[cols.ex])) continue;
     if (txt(r[cols.fecha]) === '') continue; // filas de importes de totales sin etiqueta (van sin fecha)
-    const sKey = (serie || '¿?').toUpperCase();
+    const serieL = serie || serieDeNumero(r[cols.nfact]);
+    const sKey = serieL.toUpperCase();
     const grupo = EXC.includes(sKey) ? 'EXC' : (INC.includes(sKey) ? 'INC' : 'DESC'); // DESC = serie desconocida
     lineas.push({
-      serie: serie || '¿?', grupo,
+      serie: serieL, grupo, ...(serie ? {} : { serDed: true }),
       fecha: fmtF(r[cols.fecha]), nfact: txt(r[cols.nfact]),
       conc: txt(r[cols.conc]), prov: txt(r[cols.prov]),
       bi: num(r[cols.bi]), ex: num(r[cols.ex]), gasto: Math.round((num(r[cols.bi]) + num(r[cols.ex])) * 100) / 100,
@@ -1693,7 +1704,11 @@ const KEY_OF_TAB = { '303': 'appIVAAGN_data303', 'rep': 'appIVAAGN_dataREP', '13
 function reclasificar(tab, lineas){
   if (tab === '303') reclas303(lineas);
   else if (tab === 'rep') reclasIE(lineas, cfg.incREP, cfg.exclREP);
-  else if (tab === '130') reclasIE(lineas, cfg.inc130, cfg.excl130);
+  else if (tab === '130') {
+    // v3.5: registros importados con versiones anteriores sin serie; los ya clasificados a mano no se tocan
+    for (const l of lineas) if (l.serie === '¿?' && !l.marca) { const x = serieDeNumero(l.nfact); if (x !== '¿?') { l.serie = x; l.serDed = true; } }
+    reclasIE(lineas, cfg.inc130, cfg.excl130);
+  }
   else reclasIE(lineas, cfg.incING, cfg.exclING);
   // v3.4: clasificación a mano, solo donde la configuración de series no decide
   for (const l of lineas) { l.manual = l.grupo === 'DESC' && !!l.marca; if (l.manual) l.grupo = l.marca; }
@@ -2041,9 +2056,11 @@ function combinar(tab, prev, nuevo, rN){
 let impHeredadas = 0;
 function heredarMarcas(T, previas, nuevas){
   if (!previas.some(l => l.marca)) return 0;
+  // v3.5: un gasto marcado cuando su serie era «¿?» se empareja por la serie deducida y sigue mandando la marca
+  const clave = l => T === TABDEF['130'] && l.serie === '¿?' ? T.clave({ ...l, serie: serieDeNumero(l.nfact) }) : T.clave(l);
   const m = new Map(); let n = 0;
-  for (const l of previas) { const k = T.clave(l); if (!m.has(k)) m.set(k, []); m.get(k).push(l.marca || ''); }
-  for (const l of nuevas) { const c = m.get(T.clave(l)); const v = c && c.shift(); if (v) { l.marca = v; n++; } }
+  for (const l of previas) { const k = clave(l); if (!m.has(k)) m.set(k, []); m.get(k).push(l); }
+  for (const l of nuevas) { const c = m.get(clave(l)); const v = c && c.shift(); if (v && v.marca) { l.marca = v.marca; if (l.serDed) l.serie = v.serie; n++; } }
   return n;
 }
 function finImport(tab, obj, how){
@@ -2548,7 +2565,7 @@ function memoriaEmpresa(id){ // estado actual de la empresa, venga de donde veng
   for (const k of KV_BASE) { const v = stRead(k, id); if (v !== null) kv[k] = v; }
   for (const k of DATA_KEYS) { const d = DATA_CACHE[k + sfxOf(id)]; if (d) datos[k] = d; }
   const E = NOTARIAS[id];
-  return { app: 'appIVAAGN', tipo: 'empresa', version: 'v3.4', empresa: { id, nombre: E.nombre, nif: NOTCFG.nif[id] || '' }, guardado: new Date().toISOString(), kv, datos };
+  return { app: 'appIVAAGN', tipo: 'empresa', version: 'v3.5', empresa: { id, nombre: E.nombre, nif: NOTCFG.nif[id] || '' }, guardado: new Date().toISOString(), kv, datos };
 }
 function programarGuardado(id){
   const S = st(id);
@@ -2966,7 +2983,7 @@ $('btnBackup').addEventListener('click', async () => {
     if (ce) { const v = stRead(ce.base, ce.id); if (v !== null) datos[k] = v; continue; }
     try{ const v = localStorage.getItem(k); if (v !== null) datos[k] = v; }catch(e){}
   }
-  const backup = { app: 'appIVAAGN', tipo: 'backup', version: 'v3.4', fecha: new Date().toISOString(), datos };
+  const backup = { app: 'appIVAAGN', tipo: 'backup', version: 'v3.5', fecha: new Date().toISOString(), datos };
   const blob = new Blob([JSON.stringify(backup, null, 2)], {type:'application/json'});
   const fname = nombreCopia();
   const nReg = Object.keys(datos).filter(k => k.startsWith('appIVAAGN_data')).length;
@@ -3617,6 +3634,12 @@ function render130(meta, lineas, R, fname, info){
   const excCuota = Object.keys(R.porSerie).filter(k=>R.porSerie[k].grupo==='EXC' && R.porSerie[k].gasto>0.005);
   if (excCuota.length) {
     al += '<div class="alert warn">ℹ Series excluidas con importes en B. Imponible + Base exenta: '+excCuota.map(k=>'«'+k+'» '+fmtEUR(R.porSerie[k].gasto)).join(', ')+'. No computan en el total de gastos.</div>';
+  }
+  const ded = lineas.filter(l => l.serDed && l.serie !== '¿?');
+  if (ded.length) {
+    const g = {}; for (const l of ded) (g[l.serie] = g[l.serie] || []).push(l);
+    al += '<div class="alert ok">ℹ El informe no trae cabeceras de serie: se ha deducido del <b>nº de factura</b> (sin letra inicial = gastos sin factura): ' +
+      Object.keys(g).map(k => '«'+escH(k)+'» '+g[k].length+' líneas, '+fmtEUR(sumaReg('130', g[k]))).join(' · ') + '.</div>';
   }
   $('alerts130').innerHTML = avisosHTML(info) + al + notaMarcas('130', lineas);
 
