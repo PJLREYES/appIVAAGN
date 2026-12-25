@@ -1,0 +1,11 @@
+# Solo se sube lo que figura en esta lista. Los informes, los datos de las
+# empresas, las copias de seguridad y la documentación con cifras reales se
+# quedan en el equipo.
+/*
+!/.gitignore
+!/netlify.toml
+!/appIVAAGN.html
+!/Instrucciones_Proyecto_appIVAAGN.md
+!/Versiones anteriores/
+/Versiones anteriores/*
+!/Versiones anteriores/appIVAAGN_v*.html
