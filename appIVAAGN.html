@@ -218,13 +218,61 @@ label.radio input{accent-color:var(--amber);margin-right:8px}
   /* modo "solo datos del modelo": oculta secciones auxiliares de la pestaña activa */
   body.print-solo .auxsec{display:none!important}
 }
+/* ---- menú lateral y modelos AEAT (v3.6) ---- */
+.wrap{max-width:1400px}
+.layout{display:grid;grid-template-columns:216px minmax(0,1fr);gap:24px;align-items:start;margin-top:4px}
+body.emp-lock .layout{display:block}
+aside.tabs{flex-direction:column;gap:2px;margin:0;border:1px solid var(--border);border-radius:12px;background:var(--bg2);padding:10px;position:sticky;top:14px}
+aside.tabs .mg{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--dimmer);padding:10px 12px 4px}
+aside.tabs .mg:first-child{padding-top:2px}
+aside.tabs .tab{text-align:left;border:none;border-left:3px solid transparent;border-radius:6px;padding:9px 12px;font-size:13.5px}
+aside.tabs .tab:hover{background:var(--panel)}
+aside.tabs .tab.active{background:var(--panel2);border-left-color:var(--nacc);color:var(--gold)}
+body.en-modelos #pfilter{display:none}
+.mtit{font-size:20px;font-weight:800;color:var(--gold);margin-bottom:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.mtit small{font-family:'DM Sans';font-weight:500;font-size:13.5px;color:var(--dim)}
+.mchip{display:inline-block;font-family:'DM Sans';font-size:12px;font-weight:700;border:1px solid currentColor;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.mpan td{padding:8px 12px}.mpan .sm{padding:4px 12px;font-size:12px}.mpan small{color:var(--dim)}
+.mnota{color:var(--dim);font-size:13px;margin:12px 0}.mnota summary{cursor:pointer}
+.mpasosbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.mpasosbar button{border-color:var(--border2);color:var(--dim);padding:7px 14px;font-size:12.5px}
+.mpasosbar button:hover{color:#1a1509}.mpasosbar button.on{background:var(--amber);border-color:var(--amber);color:#1a1509}
+.mform fieldset{border:1px solid var(--border);border-radius:10px;background:var(--panel);padding:12px 16px;margin-bottom:12px}
+.mform legend{font-family:'Syne';font-weight:700;font-size:13px;color:var(--amber);padding:0 6px}
+.mform label{display:block;color:var(--dim);font-size:12.5px}
+.mf-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 14px;margin:4px 0 8px}
+.mform input:not([type=checkbox]),.mform select{display:block;width:100%;margin-top:4px;background:var(--bg);border:1px solid var(--border2);color:var(--gold);border-radius:6px;padding:7px 10px;font-family:'DM Sans';font-size:14px;color-scheme:dark}
+label.ck{display:flex!important;gap:8px;align-items:center;font-size:13.5px!important;color:var(--text)!important;margin:7px 0;cursor:pointer}
+label.ck input{accent-color:var(--amber)}
+.alert.inf{background:var(--panel);border-color:var(--border2);color:var(--dim)}
+.mlis{margin:6px 0 0 18px}.mlis li{margin:4px 0}.mpasos{margin:16px 0 0 20px;font-size:14px}.mpasos li{margin:5px 0}
+button:disabled{opacity:.4;cursor:not-allowed}
+.mbtn{font-family:'Syne';font-weight:700;font-size:13px;letter-spacing:.4px;border-radius:8px;padding:9px 18px;border:1px solid var(--amber2);color:var(--amber);text-decoration:none}
+.mbtn:hover{background:var(--amber);color:#1a1509}
+.of-hoja{background:#fff;border-radius:8px;padding:22px;overflow-x:auto}
+.of{print-color-adjust:exact;-webkit-print-color-adjust:exact;font-family:Arial,Helvetica,sans-serif;color:#111;font-size:12.5px;line-height:1.3;--ofc:#1a3c6e;min-width:620px}
+.of small{display:block;font-size:10px;font-weight:400}
+.of-top{display:flex;border:2px solid #333}
+.of-ag{padding:8px 12px;font-weight:700;width:170px;border-right:1px solid #333}
+.of-tit{flex:1;background:#dbe4f0;padding:8px 14px;font-weight:700;font-size:14px}.of-tit small{font-size:12px}
+.of-mod{width:84px;text-align:center;font-size:11px;padding:4px;color:var(--ofc);border-left:1px solid #333}.of-mod b{display:block;font-size:27px;line-height:1}
+.of-id{display:flex;border:1px solid #333;border-top:none}.of-id div{padding:5px 12px;border-right:1px solid #999;font-weight:700}.of-id div:last-child{border:none}.of-id .g{flex:1}
+.of-s{background:#dbe4f0;color:var(--ofc);font-weight:700;font-size:12px;padding:4px 10px;margin:10px 0 4px;border:1px solid #9fb2cc}
+.of-r{display:flex;align-items:center;gap:5px;margin:3px 0;break-inside:avoid}
+.of-d{flex:1;border-bottom:1px dotted #999}
+.of-c{border:1px solid #333;background:#eee;font-size:10px;font-weight:700;min-width:28px;text-align:center;padding:2px 3px}
+.of-v{border:1px solid #333;min-width:104px;text-align:right;padding:2px 7px;font-variant-numeric:tabular-nums}.of-v.p{min-width:54px}
+.of-r.tot{font-weight:700}.of-r.tot .of-v{background:#f3f6fb;border-width:1.5px}.of-r.na{color:#777}
+.of-pie{margin-top:12px}.of-av{margin-top:12px;border:1px dashed #b00;color:#b00;text-align:center;font-weight:700;font-size:11px;padding:4px}
+@media (max-width:860px){.layout{display:block}aside.tabs{position:static;flex-direction:row;flex-wrap:wrap;margin-bottom:16px}aside.tabs .mg{width:100%;padding:4px 8px}}
+@media print{.layout{display:block!important}#modCuerpo .btns,.mpasosbar{display:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <h1>Gestión Fiscal <span>Notarial</span> · AEAT <span style="font-size:13px;font-weight:600;color:var(--dim);vertical-align:middle;border:1px solid var(--border2);border-radius:20px;padding:2px 10px;margin-left:6px">v3.5</span></h1>
-  <div class="sub">Modelo 303 (IVA soportado y repercutido) · Modelo 130 (ingresos y gastos IRPF)
+  <h1>Gestión Fiscal <span>Notarial</span> · AEAT <span style="font-size:13px;font-weight:600;color:var(--dim);vertical-align:middle;border:1px solid var(--border2);border-radius:20px;padding:2px 10px;margin-left:6px">v3.6</span></h1>
+  <div class="sub">Modelo 303 (IVA soportado y repercutido) · Modelo 130 (ingresos y gastos IRPF) · Modelo 390 (resumen anual)
     <span style="display:inline-flex;gap:8px;margin-left:14px;vertical-align:middle">
       <button id="btnBackup" title="Descargar una copia de seguridad de configuración e historiales" style="padding:5px 12px;font-size:12px">💾 Copia de seguridad</button>
       <button id="btnRestore" title="Restaurar una copia de seguridad desde archivo" style="padding:5px 12px;font-size:12px">📥 Restaurar</button>
@@ -250,12 +298,20 @@ label.radio input{accent-color:var(--amber);margin-right:8px}
 </div>
 <div id="empLock" class="emplock" style="display:none"></div>
 
-<div class="tabs">
+<div class="layout">
+<aside class="tabs" aria-label="Menú">
+  <div class="mg">Modelos AEAT</div>
+  <button class="tab" data-tab="mpanel">Resumen y plazos</button>
+  <button class="tab" data-tab="m303">Modelo 303</button>
+  <button class="tab" data-tab="m130">Modelo 130</button>
+  <button class="tab" data-tab="m390">Modelo 390</button>
+  <div class="mg">Datos importados</div>
   <button class="tab active" id="tabBtn303" data-tab="303">303 · Soportado</button>
   <button class="tab" id="tabBtnREP" data-tab="rep">303 · Repercutido</button>
   <button class="tab" id="tabBtn130" data-tab="130">130 · Gastos</button>
   <button class="tab" id="tabBtnING" data-tab="ing">130 · Ingresos</button>
-</div>
+</aside>
+<main>
 
 <!-- ============================ FILTRO DE PERIODO (v3.1) ============================ -->
 <div class="pfilter" id="pfilter">
@@ -571,6 +627,11 @@ label.radio input{accent-color:var(--amber);margin-right:8px}
   <div class="hist"><table id="tblHistING"></table></div>
 </section>
 </div><!-- /tabING -->
+
+<!-- ============================ MODELOS AEAT (v3.6) ============================ -->
+<div class="tabpane" id="tabMOD"><div id="modCuerpo"></div></div>
+</main>
+</div><!-- /layout -->
 
 <div id="seriesModal" class="modal-bg" style="display:none">
   <div class="modal">
@@ -1731,6 +1792,7 @@ function renderTodo(){
   for (const tb of ['303','rep','130','ing']) { try{ renderDesdeDatos(tb); }catch(e){ console.error(e); } }
   pintarFiltro();
   try{ pintarNotaria(); renderPagos130(); }catch(e){ console.error(e); }
+  if (window.__pintarModelos) window.__pintarModelos();
 }
 
 // ==================== PERIODO DE CÁLCULO (v3.1) ====================
@@ -2565,7 +2627,7 @@ function memoriaEmpresa(id){ // estado actual de la empresa, venga de donde veng
   for (const k of KV_BASE) { const v = stRead(k, id); if (v !== null) kv[k] = v; }
   for (const k of DATA_KEYS) { const d = DATA_CACHE[k + sfxOf(id)]; if (d) datos[k] = d; }
   const E = NOTARIAS[id];
-  return { app: 'appIVAAGN', tipo: 'empresa', version: 'v3.5', empresa: { id, nombre: E.nombre, nif: NOTCFG.nif[id] || '' }, guardado: new Date().toISOString(), kv, datos };
+  return { app: 'appIVAAGN', tipo: 'empresa', version: 'v3.6', empresa: { id, nombre: E.nombre, nif: NOTCFG.nif[id] || '' }, guardado: new Date().toISOString(), kv, datos };
 }
 function programarGuardado(id){
   const S = st(id);
@@ -2983,7 +3045,7 @@ $('btnBackup').addEventListener('click', async () => {
     if (ce) { const v = stRead(ce.base, ce.id); if (v !== null) datos[k] = v; continue; }
     try{ const v = localStorage.getItem(k); if (v !== null) datos[k] = v; }catch(e){}
   }
-  const backup = { app: 'appIVAAGN', tipo: 'backup', version: 'v3.5', fecha: new Date().toISOString(), datos };
+  const backup = { app: 'appIVAAGN', tipo: 'backup', version: 'v3.6', fecha: new Date().toISOString(), datos };
   const blob = new Blob([JSON.stringify(backup, null, 2)], {type:'application/json'});
   const fname = nombreCopia();
   const nReg = Object.keys(datos).filter(k => k.startsWith('appIVAAGN_data')).length;
@@ -3204,10 +3266,14 @@ function setTab(t){
   $('tabREP').classList.toggle('active', t === 'rep');
   $('tab130').classList.toggle('active', t === '130');
   $('tabING').classList.toggle('active', t === 'ing');
+  const enMod = /^m/.test(t);
+  $('tabMOD').classList.toggle('active', enMod);
+  document.body.classList.toggle('en-modelos', enMod);
+  if (enMod && window.__pintarModelos) window.__pintarModelos();
   try{ localStorage.setItem('appIVAAGN_tab', t); }catch(e){}
 }
 document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
-try{ const t0 = localStorage.getItem('appIVAAGN_tab'); if (['130','ing','rep'].includes(t0)) setTab(t0); }catch(e){}
+try{ const t0 = localStorage.getItem('appIVAAGN_tab'); if (['130','ing','rep','mpanel','m303','m130','m390'].includes(t0)) setTab(t0); }catch(e){}
 
 // ---- impresión con opciones ----
 const modal = $('printModal');
@@ -3941,10 +4007,769 @@ $('btnCSVING').addEventListener('click', () => {
   a.download = 'ingresos_130_' + notSlug() + '_' + (meta.ejercicio||'') + '_' + perOf(meta) + '.csv';
   a.click(); URL.revokeObjectURL(a.href);
 });
+// ==================== MODELOS DE LA AEAT (v3.6): 303, 130 y 390 ====================
+// Mismo planteamiento que appFiscal (Gestor Fiscal): casillas en formato AEAT, datos de la declaración, validación interna,
+// fichero con el diseño de registro oficial para «Importar» en la Sede y registro de la presentación.
+// Las cifras salen de los registros importados del trimestre elegido AQUÍ (no de la barra «Periodo de cálculo»).
+// Generar un fichero nunca marca la declaración como presentada. Se guarda en cfg.modelos (archivo de cada empresa).
+// Diseños: 130 v1.2 (desde 2019) · 303 v1.01 (2026) y v1.00 (desde 2027) · 390 v1.00 (desde 2026). Sin diseño para el ejercicio no hay fichero.
+const m130C = v => { const x = Number(((+v || 0) * 100).toFixed(6)); return (Math.sign(x) * Math.round(Math.abs(x))) || 0; };
+const cE = c => fmtEUR((c || 0) / 100);
+// ---- diseños de registro, tomados de appFiscal sin cambios (v336 comunes y 130 · v338 303 · v344 390) ----
+const V336_130_CASILLAS = [['c01', 'Num'], ['c02', 'Num'], ['c03', 'N'], ['c04', 'Num'], ['c05', 'Num'], ['c06', 'Num'], ['c07', 'N'],
+  ['c08', 'Num'], ['c09', 'Num'], ['c10', 'Num'], ['c11', 'N'], ['c12', 'Num'], ['c13', 'Num'], ['c14', 'N'], ['c15', 'Num'], ['c16', 'Num'], ['c17', 'N'], ['c18', 'Num'], ['c19', 'N']];
+const V344_P02 = ['700','701','667','668','01','02','702','703','669','670','03','04','05','06','704','705','671','672','500','501','706','707','673','674','502','503','504','505',
+  '708','709','675','676','643','644','710','711','677','678','645','646','647','648','712','713','679','680','07','08','714','715','681','682','09','10','11','12','13','14',
+  '716','717','683','684','21','22','718','719','685','686','23','24','25','26','720','721','687','688','545','546','722','723','689','690','547','548','551','552',
+  '27','28','29','30','649','650','31','32','33','34'];
+const V344_P02B = ['663','664','691','692','35','36','665','666','693','694','599','600','601','602','41','42','43','44','45','46','47'];
+const V344_P03 = ['695','696','190','191','724','725','697','698','603','604','605','606','48','49','745','746','506','507','726','727','747','748','607','608','609','610','512','513',
+  '749','750','196','197','728','729','751','752','611','612','613','614','50','51','753','754','514','515','730','731','755','756','615','616','617','618','520','521',
+  '757','758','202','203','732','733','759','760','619','620','621','622','52','53','761','762','208','209','734','735','763','764','623','624','625','626','54','55',
+  '765','766','214','215','736','737','767','768','627','628','629','630','56','57'];
+const V344_P04 = ['769','770','220','221','738','739','771','772','631','632','633','634','58','59','773','774','587','588','740','741','775','776','635','636','637','638','597','598',
+  '60','61','660','661','639','62','651','652','63','522','64','65'];
+const V344_P06 = [[13,17,'N','658'],[30,17,'N','84'],[47,17,'Num','659'],[64,17,'Num','85'],[81,17,'Num','112'],[98,17,'N','86'],[115,5,'Num','87'],[120,5,'Num','88'],[125,5,'Num','89'],
+  [130,5,'Num','90'],[135,5,'Num','91'],[140,17,'N','658t'],[157,17,'N','84t'],[174,17,'N','92'],[191,17,'Num','659t'],[208,17,'Num','93'],[225,17,'Num','112t'],[242,17,'N','94'],
+  [259,17,'Num','95'],[276,17,'Num','96'],[293,17,'Num','524'],[310,17,'Num','97'],[327,17,'Num','98'],[344,17,'Num','662'],[361,17,'Num','525'],[378,17,'Num','526'],
+  [395,17,'N','99'],[412,17,'N','653'],[429,17,'N','103'],[446,17,'N','104'],[463,17,'N','105'],[480,17,'N','110'],[497,17,'N','125'],[514,17,'N','126'],[531,17,'N','127'],
+  [548,17,'N','128'],[565,17,'N','100'],[582,17,'N','101'],[599,17,'N','102'],[616,17,'N','227'],[633,17,'N','228'],[650,17,'N','106'],[667,17,'N','107'],[684,17,'N','108']];
+const V344_CERO = ['701','667','668','702','703','669','670','705','671','672','706','707','673','674','709','675','676','710','711','677','678','713','679','680','714','715','681','682',
+  '717','683','684','718','719','685','686','721','687','688','722','723','689','690','663','664','691','692','665','666','693','694',
+  '749','750','728','729','751','752','753','754','730','731','755','756','761','762','734','735','763','764','769','770','738','739','771','772','773','774','740','741','775','776'];
+const V344_SOP = {'2':[['695','696'], ['749','750']], '4':[['190','191'], ['196','197']], '5':[['724','725'], ['728','729']], '7.5':[['697','698'], ['751','752']],
+  '10':[['603','604'], ['611','612']], '21':[['605','606'], ['613','614']]};
+function normalizeNif(nif){ return String(nif||'').replace(/[^A-Z0-9]/gi,'').toUpperCase(); }
+function nifEsValido(v){
+  const s = normalizeNif(v);
+  if(!s) return null;                       // vacío: lo trata otra comprobación
+  const L = 'TRWAGMYFPDXBNJZSQVHLCKE';
+  let m = s.match(/^(\d{8})([A-Z])$/);
+  if(m) return L[parseInt(m[1],10) % 23] === m[2];
+  m = s.match(/^([XYZ])(\d{7})([A-Z])$/);
+  if(m) return L[parseInt(String('XYZ'.indexOf(m[1])) + m[2],10) % 23] === m[3];
+  m = s.match(/^([KLM])(\d{7})([A-Z])$/);   // v231 (CAL-15): NIF K/L/M (personas físicas sin DNI/NIE)
+  if(m) return L[parseInt(m[2],10) % 23] === m[3];
+  m = s.match(/^([ABCDEFGHJNPQRSUVW])(\d{7})([0-9A-J])$/);
+  if(m){
+    let suma = 0;
+    for(let i=0;i<7;i++){
+      const d = parseInt(m[2][i],10);
+      if(i % 2 === 0){ const x = d*2; suma += Math.floor(x/10) + (x%10); } else suma += d;
+    }
+    const c = (10 - (suma % 10)) % 10;
+    const letra = 'JABCDEFGHI'[c];
+    if('PQRSNW'.indexOf(m[1]) !== -1) return m[3] === letra;
+    if('ABEH'.indexOf(m[1]) !== -1) return m[3] === String(c);
+    return m[3] === String(c) || m[3] === letra;
+  }
+  if(/^[A-Z]{2}[A-Z0-9]{2,12}$/.test(s) && !/^ES/.test(s)) return true;   // NIF-IVA de otro Estado: no se valida
+  return false;
+}
+function v336Texto(s, quitarAcentos){
+  let t = String(s == null ? '' : s).toUpperCase();
+  if(quitarAcentos !== false) t = t.replace(/[ÁÀÄÂ]/g, 'A').replace(/[ÉÈËÊ]/g, 'E').replace(/[ÍÌÏÎ]/g, 'I').replace(/[ÓÒÖÔ]/g, 'O').replace(/[ÚÙÜÛ]/g, 'U');
+  return t.replace(/[^A-Z0-9ÑÇÁÉÍÓÚÜ ]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function v336Importe(cent, lon, conSigno){
+  const c = Math.round(Number(cent) || 0);
+  const neg = c < 0;
+  const dig = String(Math.abs(c));
+  if(neg && !conSigno) throw new Error('importe negativo en un campo sin signo');
+  const ancho = neg ? lon - 1 : lon;
+  if(dig.length > ancho) throw new Error('importe fuera de rango (' + dig.length + ' cifras, caben ' + ancho + ')');
+  return (neg ? 'N' : '') + '0'.repeat(ancho - dig.length) + dig;
+}
+function v336Registro(campos, total){
+  let s = '';
+  campos.forEach(f=>{
+    if(s.length + 1 !== f.pos) throw new Error('Campo «' + f.id + '»: empieza en la posición ' + (s.length + 1) + ' y el diseño dice ' + f.pos + '.');
+    let v;
+    if(f.tipo === 'K') v = String(f.v);
+    else if(f.tipo === 'B') v = ' '.repeat(f.lon);
+    else if(f.tipo === 'An'){ v = String(f.v == null ? '' : f.v); if(v.length > f.lon) v = v.slice(0, f.lon); v = v + ' '.repeat(f.lon - v.length); }
+    else if(f.tipo === 'Num' && f.importe) v = v336Importe(f.v, f.lon, false);
+    else if(f.tipo === 'N') v = v336Importe(f.v, f.lon, true);
+    else if(f.tipo === 'Num'){ v = String(f.v == null ? '' : f.v).replace(/\D/g, ''); if(v.length > f.lon) throw new Error('Campo «' + f.id + '» demasiado largo.'); v = '0'.repeat(f.lon - v.length) + v; }
+    else throw new Error('Tipo de campo desconocido: ' + f.tipo);
+    if(v.length !== f.lon) throw new Error('Campo «' + f.id + '»: longitud ' + v.length + ' y el diseño dice ' + f.lon + '.');
+    s += v;
+  });
+  if(total && s.length !== total) throw new Error('Registro de ' + s.length + ' posiciones y el diseño dice ' + total + '.');
+  return s;
+}
+function v336Bytes(texto){
+  const b = new Uint8Array(texto.length);
+  for(let i = 0; i < texto.length; i++){ const c = texto.charCodeAt(i); b[i] = c < 256 ? c : 63; }
+  return b;
+}
+async function v336Huella(bytes){
+  try{ const h = await crypto.subtle.digest('SHA-256', bytes); return Array.from(new Uint8Array(h)).map(x=>x.toString(16).padStart(2, '0')).join(''); }
+  catch(e){ return ''; }
+}
+function v336NifPersonaFisica(nif){ return /^(\d{8}[A-Z]|[KLMXYZ]\d{7}[A-Z])$/.test(nif); }
+function v336IbanValido(iban){
+  const s = String(iban || '').toUpperCase().replace(/\s+/g, '');
+  if(!/^[A-Z]{2}\d{2}[A-Z0-9]{10,30}$/.test(s)) return false;
+  if(s.slice(0, 2) === 'ES' && s.length !== 24) return false;
+  const r = s.slice(4) + s.slice(0, 4);
+  let m = 0;
+  for(const ch of r){ const n = /[A-Z]/.test(ch) ? String(ch.charCodeAt(0) - 55) : ch; for(const d of n) m = (m * 10 + Number(d)) % 97; }
+  return m === 1;
+}
+function v336Ibannorm(iban){ return String(iban || '').toUpperCase().replace(/\s+/g, ''); }
+function v336Campos130(d){
+  const dis = d.diseno || {}, decl = d.decl, calc = d.calc;
+  const campos = [
+    {id:'Inicio del identificador', pos:1, lon:2, tipo:'K', v:'<T'}, {id:'Modelo', pos:3, lon:3, tipo:'K', v:'130'},
+    {id:'Página', pos:6, lon:2, tipo:'K', v:'01'}, {id:'Fin del identificador', pos:8, lon:4, tipo:'K', v:'000>'},
+    {id:'Indicador de página complementaria', pos:12, lon:1, tipo:'B'},
+    {id:'Tipo de declaración', pos:13, lon:1, tipo:'An', v:d.tipo},
+    {id:'NIF', pos:14, lon:9, tipo:'An', v:decl.nif},
+    {id:'Apellidos', pos:23, lon:60, tipo:'An', v:v336Texto(decl.apellidos, dis.quitarAcentos)},
+    {id:'Nombre', pos:83, lon:20, tipo:'An', v:v336Texto(decl.nombre, dis.quitarAcentos)},
+    {id:'Ejercicio', pos:103, lon:4, tipo:'Num', v:d.year}, {id:'Periodo', pos:107, lon:2, tipo:'An', v:d.periodo}
+  ];
+  let pos = 109;
+  V336_130_CASILLAS.forEach(([k, t])=>{ campos.push({id:'Casilla ' + k.slice(1), pos:pos, lon:17, tipo:t, importe:true, v:m130C(calc[k])}); pos += 17; });
+  campos.push({id:'Declaración complementaria', pos:432, lon:1, tipo:'An', v:d.complementaria ? 'X' : ''});
+  campos.push({id:'Nº de justificante de la declaración anterior', pos:433, lon:13, tipo:'An', v:d.complementaria ? d.justAnterior : ''});
+  campos.push({id:'Domiciliación IBAN', pos:446, lon:34, tipo:'An', v:d.tipo === 'U' ? decl.iban : ''});
+  campos.push({id:'Reservado AEAT', pos:480, lon:96, tipo:'B'});
+  campos.push({id:'Sello electrónico (reservado)', pos:576, lon:13, tipo:'B'});
+  campos.push({id:'Indicador de fin de registro', pos:589, lon:12, tipo:'K', v:'</T13001000>'});
+  return campos;
+}
+function v336Fichero130(d){
+  const dis = d.diseno;
+  if(!dis) throw new Error('No hay diseño de registro del Modelo 130 para ' + d.year + '.');
+  const ab = '<T1300' + d.year + d.periodo + '0000>';
+  const aux = v336Registro([
+    {id:'<AUX>', pos:1, lon:5, tipo:'K', v:'<AUX>'}, {id:'Reservado', pos:6, lon:70, tipo:'B'},
+    {id:'Versión del programa', pos:76, lon:4, tipo:'An', v:dis.auxVersionPrograma || ''}, {id:'Reservado', pos:80, lon:4, tipo:'B'},
+    {id:'NIF empresa de desarrollo', pos:84, lon:9, tipo:'An', v:dis.auxNifDesarrollador || ''}, {id:'Reservado', pos:93, lon:213, tipo:'B'},
+    {id:'</AUX>', pos:306, lon:6, tipo:'K', v:'</AUX>'}], 311);
+  const pag = v336Registro(v336Campos130(d), 600);
+  const ci = '</T1300' + d.year + d.periodo + '0000>';
+  if(ab.length !== 17 || ci.length !== 18) throw new Error('Cabecera o cierre con longitud incorrecta.');
+  return ab + aux + pag + ci;
+}
+function v338NombreDecl(d){
+  const dec = d.decl, q = (d.diseno || {}).quitarAcentos;
+  if(v336NifPersonaFisica(dec.nif)) return v336Texto((dec.apellidos + ' ' + dec.nombre).trim(), q);
+  return v336Texto(dec.razon, q);
+}
+function v338Pag01(d){
+  const k = d.k.C, c = d.company || {}, var27 = d.diseno.variante >= 2027, cuarto = d.quarter === 4;
+  const sn = v=>String(v || '') === '1' ? '1' : '2';
+  const exon = sn(c.aeat303Exon390);
+  const campos = [
+    {id:'Inicio', pos:1, lon:2, tipo:'K', v:'<T'}, {id:'Modelo', pos:3, lon:3, tipo:'K', v:'303'}, {id:'Página', pos:6, lon:5, tipo:'K', v:'01000'}, {id:'Fin identificador', pos:11, lon:1, tipo:'K', v:'>'},
+    {id:'Página complementaria', pos:12, lon:1, tipo:'B'},
+    {id:'Tipo de declaración', pos:13, lon:1, tipo:'An', v:d.tipo},
+    {id:'NIF', pos:14, lon:9, tipo:'An', v:d.decl.nif},
+    {id:'Apellidos y nombre o razón social', pos:23, lon:80, tipo:'An', v:v338NombreDecl(d)},
+    {id:'Ejercicio', pos:103, lon:4, tipo:'Num', v:d.year}, {id:'Periodo', pos:107, lon:2, tipo:'An', v:d.periodo},
+    {id:'Tributación exclusivamente foral (IVA importación)', pos:109, lon:1, tipo:'An', v:'2'},
+    {id:'Inscrito en el REDEME', pos:110, lon:1, tipo:'An', v:sn(c.aeat303Redeme)},
+    {id:'Tributa exclusivamente en régimen simplificado', pos:111, lon:1, tipo:'An', v:'3'},
+    {id:'Autoliquidación conjunta', pos:112, lon:1, tipo:'An', v:'2'},
+    {id:'Criterio de caja', pos:113, lon:1, tipo:'An', v:sn(c.aeat303Caja)},
+    {id:'Destinatario de operaciones con criterio de caja', pos:114, lon:1, tipo:'An', v:'2'},
+    // Nota 6 del diseño; el simulador de la AEAT rechaza el blanco («Caracteres no válidos», E010170/E010180): «2» en todos los periodos.
+    {id:'Opción prorrata especial', pos:115, lon:1, tipo:'An', v:'2'},
+    {id:'Revocación prorrata especial', pos:116, lon:1, tipo:'An', v:'2'},
+    {id:'Concurso de acreedores', pos:117, lon:1, tipo:'An', v:'2'},
+    {id:'Fecha del auto de concurso', pos:118, lon:8, tipo:'B'},
+    {id:'Tipo de autoliquidación (concurso)', pos:126, lon:1, tipo:'B'},
+    {id:'SII voluntario', pos:127, lon:1, tipo:'An', v:sn(c.aeat303Sii)},
+    {id:'Exonerado del 390', pos:128, lon:1, tipo:'An', v:cuarto ? exon : '0'},
+    {id:'Volumen anual de operaciones distinto de cero', pos:129, lon:1, tipo:'An', v:(cuarto && exon === '1') ? '1' : '0'},
+    {id:'Pago a cuenta gasolinas (derecho a deducir)', pos:130, lon:1, tipo:'An', v:'0'}
+  ];
+  let pos = 131;
+  const imp = (cas, signo)=>{ campos.push({id:'Casilla ' + cas, pos:pos, lon:17, tipo:signo ? 'N' : 'Num', importe:true, v:k['c' + cas] || 0}); pos += 17; };
+  const tipo = (cas, v)=>{ campos.push({id:'Casilla ' + cas + ' (tipo %)', pos:pos, lon:5, tipo:'K', v:v}); pos += 5; };
+  imp('150'); tipo('151', '00000'); imp('152');
+  imp('165'); tipo('166', '00000'); imp('167');
+  imp('01'); tipo('02', '00400'); imp('03');
+  imp('153'); tipo('154', '00000'); imp('155');
+  imp('04'); tipo('05', '01000'); imp('06');
+  imp('07'); tipo('08', '02100'); imp('09');
+  ['10', '11', '12', '13'].forEach(x=>imp(x)); imp('14', true); imp('15', true);
+  imp('156'); tipo('157', '00175'); imp('158');
+  imp('168'); tipo('169', '00050'); imp('170');
+  imp('16'); tipo('17', '00000'); imp('18');
+  imp('19'); tipo('20', '00140'); imp('21');
+  imp('22'); tipo('23', '00520'); imp('24');
+  imp('25', true); imp('26', true); imp('27', true);
+  ['28', '29', '30', '31', '32', '33', '34', '35', '36', '37', '38', '39'].forEach(x=>imp(x));
+  ['40', '41', '42', '43', '44', '45', '46'].forEach(x=>imp(x, true));
+  if(var27){ campos.push({id:'Reservado AEAT', pos:1036, lon:1, tipo:'Num', v:'0'}); campos.push({id:'Reservado AEAT', pos:1037, lon:520, tipo:'B'}); }
+  else campos.push({id:'Reservado AEAT', pos:1036, lon:521, tipo:'B'});
+  campos.push({id:'Sello electrónico (reservado)', pos:1557, lon:13, tipo:'B'});
+  campos.push({id:'Fin de registro', pos:1570, lon:12, tipo:'K', v:'</T30301000>'});
+  return campos;
+}
+function v338Pag03(d){
+  const k = d.k.C, var27 = d.diseno.variante >= 2027, rect = d.rect;
+  const sinAct = d.tipo === 'N' && v338SinActividad(d);
+  const campos = [{id:'Inicio', pos:1, lon:2, tipo:'K', v:'<T'}, {id:'Modelo', pos:3, lon:3, tipo:'K', v:'303'}, {id:'Página', pos:6, lon:5, tipo:'K', v:'03000'}, {id:'Fin identificador', pos:11, lon:1, tipo:'K', v:'>'}];
+  let pos = 12;
+  const imp = (cas, signo)=>{ campos.push({id:'Casilla ' + cas, pos:pos, lon:17, tipo:signo ? 'N' : 'Num', importe:true, v:k['c' + cas] || 0}); pos += 17; };
+  ['59', '60', '120', '122', '123', '124', '62', '63', '74', '75', '76', '64'].forEach(x=>imp(x, true));
+  campos.push({id:'Casilla 65 (% atribuible)', pos:pos, lon:5, tipo:'Num', v:String(k.c65)}); pos += 5;
+  imp('66', true); imp('77'); imp('110'); imp('78'); imp('87'); imp('68', true); imp('108', true); imp('69', true);
+  if(var27){ campos.push({id:'Reservado AEAT', pos:pos, lon:17, tipo:'Num', v:'0'}); pos += 17; }
+  imp('70'); imp('109'); imp('112'); imp('71', true);
+  campos.push({id:'Sin actividad', pos:pos, lon:1, tipo:'An', v:sinAct ? 'X' : ''}); pos += 1;
+  if(var27){ campos.push({id:'Reservado AEAT', pos:pos, lon:84, tipo:'Num', v:'0'}); pos += 84; }
+  campos.push({id:'Autoliquidación rectificativa', pos:pos, lon:1, tipo:'An', v:rect ? 'X' : ''}); pos += 1;
+  campos.push({id:'Justificante de la autoliquidación anterior', pos:pos, lon:13, tipo:'An', v:rect ? d.justAnterior : ''}); pos += 13;
+  campos.push({id:'Baja / modificación de la domiciliación', pos:pos, lon:1, tipo:'An', v:''}); pos += 1;
+  imp('111');
+  campos.push({id:'Motivo: rectificaciones', pos:pos, lon:1, tipo:'An', v:rect && d.motivoRect !== 'D' ? 'X' : ''}); pos += 1;
+  campos.push({id:'Motivo: discrepancia de criterio administrativo', pos:pos, lon:1, tipo:'An', v:rect && d.motivoRect === 'D' ? 'X' : ''}); pos += 1;
+  if(var27){
+    campos.push({id:'Rectificativa (A)', pos:pos, lon:17, tipo:'N', importe:true, v:0}); pos += 17;
+    campos.push({id:'Rectificativa (B)', pos:pos, lon:17, tipo:'N', importe:true, v:0}); pos += 17;
+    campos.push({id:'Reservado AEAT', pos:pos, lon:17, tipo:'Num', v:'0'}); pos += 17;
+    campos.push({id:'Reservado AEAT', pos:pos, lon:394, tipo:'B'}); pos += 394;
+  } else { campos.push({id:'Reservado AEAT', pos:pos, lon:546, tipo:'B'}); pos += 546; }
+  campos.push({id:'Fin de registro', pos:1006, lon:12, tipo:'K', v:'</T30303000>'});
+  return campos;
+}
+function v338PagDid(d){
+  const iban = v338LlevaCuenta(d) ? d.decl.iban : '', es = iban.slice(0, 2) === 'ES';
+  return [{id:'Inicio', pos:1, lon:2, tipo:'K', v:'<T'}, {id:'Modelo', pos:3, lon:3, tipo:'K', v:'303'}, {id:'Página', pos:6, lon:5, tipo:'K', v:'DID00'}, {id:'Fin identificador', pos:11, lon:1, tipo:'K', v:'>'},
+    {id:'SWIFT-BIC', pos:12, lon:11, tipo:'B'}, {id:'IBAN', pos:23, lon:34, tipo:'An', v:iban},
+    {id:'Banco', pos:57, lon:70, tipo:'B'}, {id:'Dirección del banco', pos:127, lon:35, tipo:'B'}, {id:'Ciudad', pos:162, lon:30, tipo:'B'}, {id:'Código de país', pos:192, lon:2, tipo:'B'},
+    {id:'Marca SEPA', pos:194, lon:1, tipo:'Num', v:(d.tipo === 'D' && iban) ? (es ? '1' : '2') : '0'},
+    {id:'Reservado AEAT', pos:195, lon:617, tipo:'B'}, {id:'Fin de registro', pos:812, lon:12, tipo:'K', v:'</T303DID00>'}];
+}
+function v338LlevaCuenta(d){ return d.tipo === 'U' || d.tipo === 'D' || (d.rect && d.k.C.c111 > 0); }
+function v338LlevaDid(d){ return true; }
+function v338SinActividad(d){
+  const k = d.k.C;
+  return !['01', '04', '07', '27', '28', '30', '45', '59', '60', '123', '110'].some(x=>k['c' + x]);
+}
+function v338Fichero303(d){
+  const dis = d.diseno;
+  if(!dis) throw new Error('No hay diseño de registro del Modelo 303 para ' + d.year + '.');
+  const ab = '<T3030' + d.year + d.periodo + '0000>';
+  const aux = v336Registro([
+    {id:'<AUX>', pos:1, lon:5, tipo:'K', v:'<AUX>'}, {id:'Reservado', pos:6, lon:70, tipo:'B'},
+    {id:'Versión del programa', pos:76, lon:4, tipo:'An', v:dis.auxVersionPrograma || ''}, {id:'Reservado', pos:80, lon:4, tipo:'B'},
+    {id:'NIF empresa de desarrollo', pos:84, lon:9, tipo:'An', v:dis.auxNifDesarrollador || ''}, {id:'Reservado', pos:93, lon:213, tipo:'B'},
+    {id:'</AUX>', pos:306, lon:6, tipo:'K', v:'</AUX>'}], 311);
+  let s = ab + aux + v336Registro(v338Pag01(d), 1581) + v336Registro(v338Pag03(d), 1017);
+  if(v338LlevaDid(d)) s += v336Registro(v338PagDid(d), 823);
+  const ci = '</T3030' + d.year + d.periodo + '0000>';
+  if(ab.length !== 17 || ci.length !== 18) throw new Error('Cabecera o cierre con longitud incorrecta.');
+  return s + ci;
+}
+function v344Cab(pag){ return [{id:'Inicio', pos:1, lon:2, tipo:'K', v:'<T'}, {id:'Modelo', pos:3, lon:3, tipo:'K', v:'390'}, {id:'Página', pos:6, lon:5, tipo:'K', v:pag},
+  {id:'Fin identificador', pos:11, lon:1, tipo:'K', v:'>'}, {id:'Página complementaria', pos:12, lon:1, tipo:'B'}]; }
+function v344PagLista(d, pag, lista, finPos, fin){
+  const V = d.k.V, c = v344Cab(pag);
+  let pos = 13;
+  lista.forEach(x=>{ c.push({id:'Casilla ' + x, pos, lon:17, tipo:'N', importe:true, v:V[x] || 0}); pos += 17; });
+  c.push({id:'Reservado AEAT', pos, lon:150, tipo:'B'}); pos += 150;
+  c.push({id:'Fin de registro', pos:finPos, lon:12, tipo:'K', v:fin});
+  return c;
+}
+function v344PagLista(d, pag, lista, finPos, fin){
+  const V = d.k.V, c = v344Cab(pag);
+  let pos = 13;
+  lista.forEach(x=>{ c.push({id:'Casilla ' + x, pos, lon:17, tipo:'N', importe:true, v:V[x] || 0}); pos += 17; });
+  c.push({id:'Reservado AEAT', pos, lon:150, tipo:'B'}); pos += 150;
+  c.push({id:'Fin de registro', pos:finPos, lon:12, tipo:'K', v:fin});
+  return c;
+}
+function v344Pag01(d){
+  const co = d.company || {}, q = (d.diseno || {}).quitarAcentos, sn = v=>String(v || '') === '1' ? '1' : '2';
+  const pf = v336NifPersonaFisica(d.decl.nif);
+  const c = v344Cab('01000').concat([
+    {id:'Reservado AEAT', pos:13, lon:1, tipo:'B'},
+    {id:'NIF', pos:14, lon:9, tipo:'An', v:d.decl.nif},
+    {id:'Apellidos o razón social', pos:23, lon:60, tipo:'An', v:pf ? v336Texto(d.decl.apellidos, q) : v336Texto(d.decl.razon, q)},
+    {id:'Nombre', pos:83, lon:20, tipo:'An', v:pf ? v336Texto(d.decl.nombre, q) : ''},
+    {id:'Ejercicio', pos:103, lon:4, tipo:'Num', v:d.year},
+    {id:'Reservado AEAT', pos:107, lon:2, tipo:'B'},
+    {id:'Registro de devolución mensual', pos:109, lon:1, tipo:'An', v:String(co.aeat303Redeme || '') === '1' ? '1' : '0'},
+    {id:'Régimen especial del grupo de entidades', pos:110, lon:1, tipo:'An', v:'0'},
+    {id:'Número de grupo', pos:111, lon:7, tipo:'B'},
+    {id:'Dominante', pos:118, lon:1, tipo:'An', v:'0'}, {id:'Dependiente', pos:119, lon:1, tipo:'An', v:'0'},
+    {id:'Régimen especial art. 163 sexies.cinco', pos:120, lon:1, tipo:'An', v:'0'},
+    {id:'NIF de la entidad dominante', pos:121, lon:9, tipo:'B'},
+    {id:'Concurso de acreedores en el ejercicio', pos:130, lon:1, tipo:'An', v:'2'},
+    {id:'Régimen especial del criterio de caja', pos:131, lon:1, tipo:'An', v:sn(co.aeat303Caja)},
+    {id:'Destinatario de operaciones con criterio de caja', pos:132, lon:1, tipo:'An', v:'2'},
+    {id:'Derecho a deducir el pago a cuenta de gasolinas', pos:133, lon:1, tipo:'An', v:'2'},
+    {id:'Sustitutiva', pos:134, lon:1, tipo:'Num', v:d.sust ? '1' : '0'},
+    {id:'Sustitutiva por rectificación de cuotas', pos:135, lon:1, tipo:'Num', v:'0'},
+    {id:'Justificante de la declaración anterior', pos:136, lon:13, tipo:'An', v:d.sust ? d.justAnterior : ''}
+  ]);
+  let pos = 149;
+  for(let i = 0; i < 6; i++){
+    const a = d.actividades[i] || {};
+    c.push({id:'Actividad ' + (i + 1), pos, lon:40, tipo:'An', v:v336Texto(a.desc || '', q).slice(0, 40)}); pos += 40;
+    c.push({id:'Código de actividad ' + (i + 1), pos, lon:3, tipo:'An', v:a.codigo || ''}); pos += 3;
+    c.push({id:'Epígrafe IAE ' + (i + 1), pos, lon:4, tipo:'An', v:a.epigrafe || ''}); pos += 4;
+  }
+  c.push({id:'Declaración anual de operaciones con terceras personas (347)', pos:431, lon:1, tipo:'An', v:d.decl347 ? '1' : '0'},
+    {id:'Declaración conjunta: NIF', pos:432, lon:9, tipo:'B'}, {id:'Declaración conjunta: razón social', pos:441, lon:37, tipo:'B'},
+    {id:'Representante (persona física / comunidad de bienes) y representantes de personas jurídicas', pos:478, lon:495, tipo:'B'},
+    {id:'Reservado AEAT (referencia)', pos:973, lon:21, tipo:'B'}, {id:'Sello electrónico', pos:994, lon:13, tipo:'B'},
+    {id:'Identificador cliente EEDD', pos:1007, lon:20, tipo:'B'}, {id:'Reservado AEAT', pos:1027, lon:150, tipo:'B'},
+    {id:'Fin de registro', pos:1177, lon:12, tipo:'K', v:'</T39001000>'});
+  return c;
+}
+function v344Pag06(d){
+  const V = d.k.V, c = v344Cab('06000');
+  V344_P06.forEach(([pos, lon, tipo, cas])=>{
+    const k = cas.replace(/t$/, '');
+    if(lon === 5) c.push({id:'Casilla ' + k + ' (%)', pos, lon, tipo:'Num', v:''});   // tributación por razón de territorio: solo con varias Administraciones
+    else if(/t$/.test(cas) || ['92', '93', '94'].indexOf(cas) !== -1) c.push({id:'Casilla ' + k + ' (territorio)', pos, lon, tipo, importe: tipo === 'Num', v:0});
+    else c.push({id:'Casilla ' + k, pos, lon, tipo, importe: tipo === 'Num', v:V[k] || 0});
+  });
+  c.push({id:'Reservado AEAT', pos:701, lon:150, tipo:'B'}, {id:'Fin de registro', pos:851, lon:12, tipo:'K', v:'</T39006000>'});
+  return c;
+}
+function v344Fichero(d){
+  const dis = d.diseno;
+  if(!dis) throw new Error('No hay diseño de registro del Modelo 390 para ' + d.year + '.');
+  const ab = '<T3900' + d.year + '0A0000>';
+  const aux = v336Registro([
+    {id:'<AUX>', pos:1, lon:5, tipo:'K', v:'<AUX>'}, {id:'Reservado', pos:6, lon:70, tipo:'B'},
+    {id:'Versión del programa', pos:76, lon:4, tipo:'An', v:dis.auxVersionPrograma || ''}, {id:'Reservado', pos:80, lon:4, tipo:'B'},
+    {id:'NIF empresa de desarrollo', pos:84, lon:9, tipo:'An', v:dis.auxNifDesarrollador || ''}, {id:'Reservado', pos:93, lon:213, tipo:'B'},
+    {id:'</AUX>', pos:306, lon:6, tipo:'K', v:'</AUX>'}], 311);
+  let s = ab + aux + v336Registro(v344Pag01(d), 1188) + v336Registro(v344PagLista(d, '02000', V344_P02, 1795, '</T39002000>'), 1806);
+  s += v336Registro(v344PagLista(d, '02B00', V344_P02B, 520, '</T39002B00>'), 531);
+  s += v336Registro(v344PagLista(d, '03000', V344_P03, 1829, '</T39003000>'), 1840);
+  s += v336Registro(v344PagLista(d, '04000', V344_P04, 843, '</T39004000>'), 854);
+  s += v336Registro(v344Pag06(d), 862);
+  const ci = '</T3900' + d.year + '0A0000>';
+  if(ab.length !== 17 || ci.length !== 18) throw new Error('Cabecera o cierre con longitud incorrecta.');
+  return s + ci;
+}
+const MOD_DIS = {
+  '130': [{ version: '1.2', desde: 2019, hasta: null, estado: 'Validado en la Sede con appFiscal el 19/12/2026' }],
+  '303': [{ version: '1.01', desde: 2026, hasta: 2026, variante: 2026, estado: 'Formato aceptado por el simulador del 303 de la AEAT (appFiscal, 19/12/2026); pendiente de importar en la Sede con una declaración real' },
+          { version: '1.00', desde: 2027, hasta: null, variante: 2027, estado: 'Pendiente de comprobar en la Sede' }],
+  '390': [{ version: '1.00', desde: 2026, hasta: null, estado: 'Pendiente de comprobar en la Sede' }],
+};
+const disenoDe = (m, y) => { const d = MOD_DIS[m].find(x => y >= x.desde && (x.hasta === null || y <= x.hasta)); return d ? Object.assign({ quitarAcentos: true, auxVersionPrograma: '', auxNifDesarrollador: '' }, d) : null; };
+const MOD_INFO = {
+  '303': { tit: 'Modelo 303', sub: 'IVA · autoliquidación trimestral', tabs: ['rep', '303'], sede: 'https://sede.agenciatributaria.gob.es/Sede/procedimientoini/G414.shtml' },
+  '130': { tit: 'Modelo 130', sub: 'IRPF · pago fraccionado, estimación directa', tabs: ['ing', '130'], sede: 'https://sede.agenciatributaria.gob.es/Sede/ayuda/consultas-informaticas/presentacion-declaraciones-ayuda-tecnica/modelo-130/pre130-presentacion-formulario-web.html' },
+  '390': { tit: 'Modelo 390', sub: 'IVA · resumen anual', tabs: ['rep', '303'], sede: 'https://sede.agenciatributaria.gob.es/Sede/procedimientoini/G412.shtml' },
+};
+const TAB_TXT = { rep: '303 · Repercutido', '303': '303 · Soportado', ing: '130 · Ingresos', '130': '130 · Gastos' };
+const TIPOS_DECL = {
+  '130': { I: 'I — Ingreso', U: 'U — Domiciliación del ingreso', G: 'G — Ingreso en la cuenta corriente tributaria', N: 'N — Negativa', B: 'B — Resultado a deducir (1T a 3T)' },
+  '303': { I: 'I — Ingreso', U: 'U — Domiciliación del ingreso', G: 'G — Ingreso en la cuenta corriente tributaria', N: 'N — Sin actividad / resultado cero', C: 'C — Solicitud de compensación', D: 'D — Devolución (transferencia)', V: 'V — Devolución en la cuenta corriente tributaria' },
+};
+// ---- datos guardados ----
+const modG = (m, y, p) => ((cfg.modelos && cfg.modelos[m]) || {})[y + '-' + p] || {};
+function modSet(m, y, p, cambios){
+  if (!cfg.modelos) cfg.modelos = {};
+  const M = cfg.modelos[m] = cfg.modelos[m] || {};
+  M[y + '-' + p] = Object.assign({}, M[y + '-' + p] || {}, cambios);
+  saveCfg(cfg);
+}
+function modHist(m, y, p, txt){ modSet(m, y, p, { hist: (modG(m, y, p).hist || []).concat([{ at: new Date().toISOString(), t: txt }]).slice(-40) }); }
+function declDe(){
+  const g = (cfg.modelos && cfg.modelos.decl) || {};
+  const w = NOTARIAS[NOT].nombre.trim().split(/\s+/), n = w.length > 2 ? 2 : 1;
+  return Object.assign({ apellidos: w.slice(-n).join(' '), nombre: w.slice(0, -n).join(' '), iban: '', redeme: false, caja: false, sii: false, exon390: false,
+    actDesc: 'NOTARIOS', actCod: 'A05', actEpi: '733', revisado: false }, g, { nif: (NOTCFG.nif[NOT] || '').toUpperCase(), razon: NOTARIAS[NOT].nombre });
+}
+const companyDe = D => ({ aeat303Redeme: D.redeme ? '1' : '', aeat303Caja: D.caja ? '1' : '', aeat303Sii: D.sii ? '1' : '', aeat303Exon390: D.exon390 ? '1' : '' });
+
+// ---- registros de un periodo, con su cobertura ----
+function regsPeriodo(tab, y, m1, m2){
+  const d = leerDatos(KEY_OF_TAB[tab]), a = ymdToDay(y, m1, 1), b = finMes(y, m2);
+  if (!d) return { tab, hay: false, lineas: [], huecos: [[a, b]], sinFecha: 0, desc: [], otra: null };
+  reclasificar(tab, d.lineas);
+  let sinFecha = 0;
+  const lineas = d.lineas.filter(l => { const n = fechaDia(fechaLinea(tab, l)); if (n === null) { sinFecha++; return false; } return n >= a && n <= b; });
+  const det = detectarNotaria(d.meta);
+  return { tab, hay: true, lineas, sinFecha, huecos: huecosCobertura(coberturaDe(tab, d).concat(cfg.sinReg[tab] || []), a, b), desc: lineas.filter(l => l.grupo === 'DESC'), otra: det && det !== NOT ? det : null };
+}
+const completo = x => x.hay && !x.huecos.length;
+
+// ---- motor del 303 (céntimos) ----
+const C303 = ['150','152','165','167','153','155','10','11','12','13','14','15','156','158','168','170','16','18','19','21','22','24','25','26','32','33','34','35','36','37','38','39','40','41','42','43','44','58','76','77','68','62','63','74','75','120','122','124','59','60','123','112'];
+function base303(y, q){
+  const rep = regsPeriodo('rep', y, q*3-2, q*3), sop = regsPeriodo('303', y, q*3-2, q*3);
+  const R = resumirREP(rep.lineas), S = resumir(sop.lineas), K = {};
+  C303.forEach(k => { K['c' + k] = 0; });
+  const t = (r, f) => m130C(R.porTipo[r] ? R.porTipo[r][f] : 0);
+  K.c01 = t(4, 'bi'); K.c03 = t(4, 'cuota'); K.c04 = t(10, 'bi'); K.c06 = t(10, 'cuota'); K.c07 = t(21, 'bi'); K.c09 = t(21, 'cuota');
+  K.c27 = K.c03 + K.c06 + K.c09;
+  K.c28 = m130C(S.subCOR.baseDed); K.c29 = m130C(S.subCOR.ded); K.c30 = m130C(S.subINV.baseDed); K.c31 = m130C(S.subINV.ded);
+  K.c45 = K.c29 + K.c31; K.c46 = K.c27 - K.c45; K.c64 = K.c46; K.c65 = 10000; K.c66 = K.c64;
+  const raros = Object.keys(R.porTipo).filter(r => !['4','10','21'].includes(r) && (m130C(R.porTipo[r].cuota) || (r !== 'Exenta' && r !== '0' && m130C(R.porTipo[r].bi))));
+  return { K, R, S, rep, sop, raros, baseCero: R.porTipo[0] ? m130C(R.porTipo[0].bi) : 0,
+    abonos: sop.lineas.filter(l => (l.grupo === 'COR' || l.grupo === 'INV') && l.ded < 0).length };
+}
+// saldo a compensar que deja un trimestre: el de lo presentado o, si no consta, el recalculado con registros completos
+function saldo303(y, q){
+  const g = modG('303', y, q + 'T'), p = g.presentada;
+  if (p) return { v: p.tipo === 'D' || p.tipo === 'V' ? 0 : p.c87 + Math.max(0, -p.c71), src: q + 'T presentado' };
+  const k = calc303(y, q);
+  if (!completo(k.rep) || !completo(k.sop)) return { v: 0, src: q + 'T', falta: true };
+  return { v: k.devolucion ? 0 : k.C.c87 + Math.max(0, -k.C.c71), src: q + 'T recalculado, sin registrar como presentado', aviso: true };
+}
+function calc303(y, q){
+  const b = base303(y, q), K = b.K, g = modG('303', y, q + 'T');
+  const manual = q === 1 || g.auto === false;
+  const ant = manual ? null : saldo303(y, q - 1);
+  const devolucion = q === 4 && !!g.devolucion, rect = !!g.rect;
+  K.c110 = Math.max(0, manual ? m130C(g.c110) : ant.v);
+  K.c78 = devolucion ? K.c110 : Math.min(K.c110, Math.max(0, K.c66));
+  K.c87 = K.c110 - K.c78;
+  for (const c of ['70','108','109','111']) K['c' + c] = rect ? m130C(g['c' + c]) : 0;
+  K.c69 = K.c66 - K.c78 + K.c108;
+  K.c71 = K.c69 - K.c70 + K.c109 - K.c112;
+  return Object.assign(b, { C: K, y, q, manual, ant, devolucion, rect, g });
+}
+function datos303(y, q){
+  const k = calc303(y, q), D = declDe(), r = k.C.c71;
+  const prop = r > 0 ? 'I' : r === 0 ? 'N' : ((q === 4 && k.devolucion) || D.redeme ? 'D' : 'C');
+  return { m: '303', y, q, k, g: k.g, year: String(y), quarter: q, periodo: q + 'T', decl: D, company: companyDe(D), diseno: disenoDe('303', y),
+    tipo: k.g.tipo || prop, tipoPropuesto: prop, rect: k.rect, justAnterior: k.g.justAnterior || '', motivoRect: k.g.motivoRect || '', regs: [k.rep, k.sop], result: r };
+}
+// ---- motor del 130 ----
+function datos130(y, q){
+  const D = declDe(), g = modG('130', y, q + 'T'), ing = regsPeriodo('ing', y, 1, q*3), gas = regsPeriodo('130', y, 1, q*3);
+  const Ri = resumirING(ing.lineas), Rg = resumir130(gas.lineas);
+  const L = liquidar130({ ejercicio: String(y), perCode: q + 'T' }, Ri.totInc.ingreso, Rg.totInc.gasto, r2p(Math.abs(Ri.totInc.ret)));
+  const calc = { c08: 0, c09: 0, c10: 0, c11: 0 };
+  for (let i = 1; i <= 19; i++) { const c = 'c' + pad2(i); if (L[c] !== undefined) calc[c] = L[c] || 0; }
+  calc.c18 = g.rect ? r2p(g.c18) : 0; calc.c19 = r2p(calc.c17 - calc.c18);
+  const prop = calc.c19 > 0 ? 'I' : (calc.c19 < 0 || calc.c07 < 0) && q < 4 ? 'B' : 'N';
+  return { m: '130', y, q, g, L, calc, year: String(y), quarter: q, periodo: q + 'T', decl: D, company: companyDe(D), diseno: disenoDe('130', y),
+    tipo: g.tipo || prop, tipoPropuesto: prop, complementaria: !!g.rect, justAnterior: g.justAnterior || '', regs: [ing, gas], result: m130C(calc.c19) };
+}
+// ---- motor del 390: suma de los cuatro 303 ----
+function datos390(y){
+  const D = declDe(), g = modG('390', y, '0A'), V = {}, add = (c, v) => { V[c] = (V[c] || 0) + (v || 0); };
+  const trim = [1,2,3,4].map(q => calc303(y, q)), T = trim.map(t => t.C), sinTipo = [];
+  let exenta = 0;
+  trim.forEach(t => {
+    const C = t.C;
+    add('01', C.c01); add('02', C.c03); add('03', C.c04); add('04', C.c06); add('05', C.c07); add('06', C.c09);
+    [['COR', 0, C.c28, C.c29], ['INV', 1, C.c30, C.c31]].forEach(([gr, i, tB, tC]) => {
+      const o = []; // reparto por tipos, con el redondeo ajustado al tipo de mayor base
+      for (const r in t.S.grupos[gr]) {
+        const x = t.S.grupos[gr][r], b = m130C(x.baseDed), c = m130C(x.ded);
+        if (!b && !c) continue;
+        if (!V344_SOP[r]) { sinTipo.push(t.q + 'T: soportado al ' + r + ' %'); continue; }
+        o.push({ r, b, c });
+      }
+      if (o.length) { const M = o.reduce((p, x) => Math.abs(x.b) > Math.abs(p.b) ? x : p); M.b += tB - o.reduce((s, x) => s + x.b, 0); M.c += tC - o.reduce((s, x) => s + x.c, 0); }
+      o.forEach(x => { add(V344_SOP[x.r][i][0], x.b); add(V344_SOP[x.r][i][1], x.c); });
+    });
+    exenta += m130C(t.R.totInc.exenta);
+  });
+  const v = c => V[c] || 0, sum = a => a.reduce((s, c) => s + v(c), 0), s303 = x => T.reduce((s, C) => s + (C[x] || 0), 0);
+  V['33'] = sum(['01','03','05']); V['34'] = sum(['02','04','06']); V['47'] = v('34');
+  V['48'] = sum(['695','190','724','697','603','605']); V['49'] = sum(['696','191','725','698','604','606']);
+  V['50'] = sum(['749','196','728','751','611','613']); V['51'] = sum(['750','197','729','752','612','614']);
+  V['64'] = v('49') + v('51'); V['65'] = v('47') - v('64'); V['84'] = v('65');
+  V['85'] = Math.min(T[0].c110, s303('c78')); V['86'] = v('84') - v('85');
+  V['95'] = T.reduce((s, C) => s + Math.max(0, C.c71), 0);
+  const r4 = T[3].c71; if (r4 < 0) V[trim[3].devolucion ? '98' : '97'] = -r4;
+  V['662'] = Math.max(0, T[3].c87 - Math.max(0, T[0].c110 - v('85')));
+  V['99'] = s303('c01') + s303('c04') + s303('c07'); V['105'] = m130C(g.c105); V['108'] = v('99') + v('105');
+  const cuadres = [['Total cuota devengada [47] = suma de las casillas 27 del 303', v('47'), s303('c27')], ['Total a deducir [64] = suma de las casillas 45 del 303', v('64'), s303('c45')],
+    ['Resultado [65] = suma de las casillas 46 del 303', v('65'), s303('c46')], ['Resultado de la liquidación [86] = [95] − [97] − [98] − [662]', v('86'), v('95') - v('97') - v('98') - v('662')]];
+  return { m: '390', y, q: 4, g, k: { V, trim, cuadres }, exenta, sinTipo, year: String(y), periodo: '0A', decl: D, company: companyDe(D), diseno: disenoDe('390', y),
+    actividades: [{ desc: D.actDesc, codigo: D.actCod, epigrafe: D.actEpi }], decl347: !!g.decl347, sust: !!g.rect, justAnterior: g.justAnterior || '',
+    regs: [regsPeriodo('rep', y, 1, 12), regsPeriodo('303', y, 1, 12)], result: v('86') };
+}
+const datosMod = (m, y, q) => m === '303' ? datos303(y, q) : m === '130' ? datos130(y, q) : datos390(y);
+const ficheroMod = d => d.m === '303' ? v338Fichero303(d) : d.m === '130' ? v336Fichero130(d) : v344Fichero(d);
+const nombreFich = d => d.decl.nif + '_' + d.year + '_' + d.periodo + '.' + d.m;
+const casillasDe = d => d.m === '303' ? { c27: d.k.C.c27, c45: d.k.C.c45, c46: d.k.C.c46, c110: d.k.C.c110, c78: d.k.C.c78, c87: d.k.C.c87, c71: d.k.C.c71 }
+  : d.m === '130' ? { c01: m130C(d.calc.c01), c02: m130C(d.calc.c02), c07: m130C(d.calc.c07), c19: m130C(d.calc.c19) }
+  : { c47: d.k.V['47'], c64: d.k.V['64'], c65: d.k.V['65'], c86: d.k.V['86'], c108: d.k.V['108'] };
+// el 130 está presentado si consta en el registro de pagos fraccionados (única fuente de la casilla 05)
+function presDe(m, y, p){
+  const g = modG(m, y, p).presentada || null;
+  if (m !== '130') return g;
+  const P = getPago(y, +p[0]);
+  return P ? Object.assign({}, g || {}, { c07: m130C(P.c07), c19: g && g.rect ? g.c19 : numOk(P.c19) ? m130C(P.c19) : undefined, fecha: P.fecha || (g && g.fecha) || '', just: P.just || (g && g.just) || '' }) : null;
+}
+// ---- validación interna ----
+function validarMod(d){
+  const E = [], A = [], I = [], D = d.decl, m = d.m, t = d.tipo, r = d.result, hoy = hoyDia(), lim = plazoQ(d.y, d.q), pres = presDe(m, d.y, d.periodo);
+  if (!d.diseno) E.push('No hay diseño de registro del Modelo ' + m + ' para ' + d.y + ' en la aplicación: las casillas se calculan, pero no se genera fichero.');
+  if (!D.nif) E.push('Falta el NIF: escríbelo arriba, junto al nombre de la empresa.');
+  else if (nifEsValido(D.nif) !== true) E.push('El NIF ' + D.nif + ' no es válido (letra de control).');
+  else if (!v336NifPersonaFisica(D.nif) && m === '130') E.push('El NIF es de una entidad: el Modelo 130 solo lo presentan personas físicas.');
+  if (!v336Texto(D.apellidos) || !v336Texto(D.nombre)) E.push('Faltan los apellidos o el nombre del declarante (paso 2).');
+  if (v336Texto(D.apellidos).length > 60 || v336Texto(D.nombre).length > 20) A.push('Los apellidos (60) o el nombre (20) son más largos de lo que admite el diseño: se cortarán.');
+  if (!D.revisado) A.push('Los datos del declarante son una propuesta (' + D.apellidos + ', ' + D.nombre + '): compruébalos y guárdalos en el paso 2.');
+  for (const x of d.regs) {
+    if (!x.hay) E.push('No hay registros importados en «' + TAB_TXT[x.tab] + '».');
+    else if (x.huecos.length) E.push('«' + TAB_TXT[x.tab] + '» no cubre todo el periodo: faltan ' + x.huecos.map(h => diaTxt(h[0]) + ' – ' + diaTxt(h[1])).join(', ') + '. Importa ese informe o confirma en esa pestaña que no hubo registros.');
+    if (x.otra) E.push('Los registros de «' + TAB_TXT[x.tab] + '» parecen de ' + NOTARIAS[x.otra].nombre + '.');
+    if (x.desc.length) A.push('«' + TAB_TXT[x.tab] + '»: ' + x.desc.length + ' registro(s) de series no identificadas (' + [...new Set(x.desc.map(l => l.serie))].join(', ') + ') que no computan. Clasifícalos antes de presentar.');
+    if (x.sinFecha) A.push('«' + TAB_TXT[x.tab] + '»: ' + x.sinFecha + ' línea(s) sin fecha reconocible quedan fuera.');
+  }
+  if (m !== '390') {
+    if (r > 0 && !'IUG'.includes(t)) E.push('El resultado sale a ingresar (' + cE(r) + '): el tipo debe ser I, U o G, no ' + t + '.');
+    if (m === '130' && r <= 0 && !'NB'.includes(t)) E.push('El resultado no sale a ingresar: el tipo debe ser N o B, no ' + t + '.');
+    if (m === '130' && t === 'B' && d.q === 4) E.push('En el 4T no se puede dejar el resultado «a deducir».');
+    if (m === '303' && r === 0 && t !== 'N') E.push('El resultado es cero: el tipo debe ser N, no ' + t + '.');
+    if (m === '303' && r < 0 && !'CDV'.includes(t)) E.push('El resultado sale negativo (' + cE(r) + '): el tipo debe ser C, D o V, no ' + t + '.');
+    if (m === '303' && 'DV'.includes(t) && d.q < 4 && !D.redeme) E.push('La devolución solo se pide en el 4T, salvo inscritos en el REDEME.');
+    if ('DV'.includes(t) && d.q === 4 && !d.k.devolucion) E.push('Para pedir la devolución marca «Solicitar la devolución en el 4T» en el paso 2.');
+    if (t === 'C' && d.q === 4 && d.k.devolucion) E.push('Has marcado «Solicitar la devolución» y el tipo es C (compensar): elige uno de los dos.');
+    const llevaCuenta = t === 'U' || t === 'D' || (m === '303' && d.rect && d.k.C.c111 > 0);
+    if (llevaCuenta && !v336IbanValido(D.iban)) E.push('Con este tipo hace falta un IBAN válido (paso 2).');
+    else if (t === 'U') I.push('Se domicilia en la cuenta terminada en ' + D.iban.slice(-4) + '. La domiciliación termina unos días antes que el plazo: consúltalo en el calendario de la AEAT.');
+    if (t !== d.tipoPropuesto) I.push('Tipo propuesto: «' + TIPOS_DECL[m][d.tipoPropuesto] + '»; has elegido «' + TIPOS_DECL[m][t] + '».');
+    if ('GV'.includes(t)) A.push('Tipo ' + t + ': solo si está dado de alta en la cuenta corriente tributaria.');
+  }
+  if (d.g.rect && !/^\d{13}$/.test(d.justAnterior)) E.push('Falta el nº de justificante (13 cifras) de la declaración anterior.');
+  if (m === '303') {
+    const K = d.k.C;
+    ['01','03','04','06','07','09','28','29','30','31','110','78','87','70','109','111'].forEach(c => { if (K['c' + c] < 0) E.push('Casilla ' + c + ' negativa (' + cE(K['c' + c]) + '): el diseño no lo admite. Los abonos que superan las operaciones del periodo van en las casillas 14-15 (devengado) o 40-41 (deducible).'); });
+    if (d.k.raros.length) E.push('Hay IVA devengado a tipos sin casilla en el 303 (' + d.k.raros.map(x => x === 'Exenta' ? 'sin tipo' : x + ' %').join(', ') + ').');
+    if (d.k.baseCero) A.push('Hay ' + cE(d.k.baseCero) + ' de base al 0 %: no se llevan a las casillas 150-152.');
+    if (d.k.abonos) A.push(d.k.abonos + ' línea(s) de soportado con cuota negativa (abonos): restan cuota en la casilla 29 o 31, pero no base. Valora las casillas 40-41 (rectificación de deducciones).');
+    [['01','03',4],['04','06',10],['07','09',21]].forEach(([b, c, p]) => { const te = Math.round(K['c' + b] * p / 100); if (K['c' + b] && K['c' + c] !== te) A.push('Casilla ' + c + ' (' + cE(K['c' + c]) + '): la Sede puede recalcularla como el ' + p + ' % de la casilla ' + b + ' (' + cE(te) + '). La diferencia es el redondeo factura a factura.'); });
+    const ex = m130C(d.k.R.totInc.exenta), ns = m130C(d.k.R.totInc.nosuj);
+    if (ex) A.push('Hay ' + cE(ex) + ' de operaciones exentas: no van al devengado. Si no dan derecho a deducir, valora si procede prorrata.');
+    if (ns) I.push('Importes no sujetos (suplidos): ' + cE(ns) + ', fuera de las casillas.');
+    if (d.k.ant && d.k.ant.falta) A.push('Casilla 110: el ' + d.k.ant.src + ' no consta como presentado ni tiene registros completos, así que se toma saldo cero. Si quedó algo a compensar, escríbelo en el paso 2.');
+    else if (d.k.ant && d.k.ant.aviso && K.c110) A.push('Casilla 110 (' + cE(K.c110) + ') tomada del ' + d.k.ant.src + '. Compruébala con lo declarado.');
+    if (d.q === 1 && d.g.c110 === undefined) I.push('1T: si quedó saldo a compensar del año anterior, escribe la casilla 110 en el paso 2.');
+    if (d.q === 4 && D.exon390) E.push('Exonerado del 390: el 4T exige la página 04 del 303, que esta aplicación no genera. Complétalo en la Sede.');
+    if (d.rect && !K.c70 && !K.c109) A.push('Rectificativa con las casillas 70 y 109 a cero: indica lo ingresado o devuelto por la anterior.');
+    I.push('No se calculan inversión del sujeto pasivo, adquisiciones intracomunitarias, importaciones, prorrata ni casilla 112. Si los hay, añádelos en la Sede.');
+  } else if (m === '130') {
+    if (d.L.faltan.length) E.push('Casilla 05 incompleta: falta registrar lo presentado en ' + d.L.faltan.join(', ') + ' (regístralo en este modelo, eligiendo ese trimestre, o en «130 · Ingresos»).');
+    ['c01','c02','c05'].forEach(c => { if (d.calc[c] < 0) E.push('Casilla ' + c.slice(1) + ' negativa: el diseño no lo admite.'); });
+    if (d.complementaria && !d.calc.c18) A.push('Complementaria con la casilla 18 a cero: indica el resultado de la anterior.');
+    if (d.calc.c16) A.push('Casilla 16 (vivienda habitual): ' + fmtEUR(d.calc.c16) + ', tomada del registro de pagos.');
+    I.push('Casilla 13 (minoración del art. 110.3.c RIRPF) a cero: solo procede si el rendimiento neto del año anterior no superó 12.000 €.');
+  } else {
+    if (D.exon390) E.push('Los datos fiscales dicen que está exonerado del 390.');
+    if (!D.actDesc || !/^[A-Z]\d{2}$/.test(D.actCod) || !D.actEpi) E.push('Falta la actividad principal: descripción, código (p. ej. A05) y epígrafe del IAE.');
+    d.sinTipo.forEach(x => E.push('Sin casilla en el 390 — ' + x + '.'));
+    d.k.trim.forEach(q => { if (q.raros.length) E.push(q.q + 'T: hay IVA devengado a tipos sin casilla.'); const p = q.g.presentada; if (p && ['c27','c45','c71'].some(c => p[c] !== undefined && p[c] !== q.C[c])) A.push(q.q + 'T: el 303 presentado tiene otros importes que el cálculo de hoy. El 390 usa los de hoy.'); });
+    V344_CERO.forEach(c => { if (d.k.V[c]) E.push('La casilla [' + c + '] debe ir a cero según el diseño de 2026.'); });
+    d.k.cuadres.forEach(c => { if (c[1] !== c[2]) E.push('No cuadra: ' + c[0] + ' (' + cE(c[1]) + ' frente a ' + cE(c[2]) + ').'); });
+    const np = d.k.trim.filter(q => !q.g.presentada).map(q => q.q + 'T'); if (np.length) A.push('303 sin registrar como presentados: ' + np.join(', ') + '. Se usa el cálculo de hoy.');
+    if (d.exenta && d.g.c105 === undefined) A.push('Hay ' + cE(d.exenta) + ' de operaciones exentas en el año. Si no dan derecho a deducir, escribe el importe en la casilla 105 (paso 2).');
+    I.push('No se generan las páginas 05, 07 y 08 (simplificado, prorrata, IVA no deducible y sectores diferenciados): si proceden, complétalas en la Sede.');
+  }
+  if (pres) {
+    const c = casillasDe(d), dif = Object.keys(c).filter(x => pres[x] !== undefined && pres[x] !== c[x]);
+    if (dif.length) A.push('Ya presentado, y con los datos de hoy cambian las casillas ' + dif.map(x => x.slice(1)).join(', ') + '. Puede hacer falta una ' + (m === '130' ? 'complementaria' : m === '303' ? 'rectificativa' : 'sustitutiva') + '.');
+    else I.push('Ya consta como presentado, con las mismas cifras.');
+  } else if (hoy > lim) A.push('Fuera de plazo: terminó el ' + diaTxt(lim) + '. Presentar tarde sin requerimiento lleva recargo (art. 27 LGT).');
+  else I.push('Plazo: hasta el ' + diaTxt(lim) + ' (sábado o domingo pasa al lunes; no se contemplan festivos).');
+  if (hoy <= finMes(d.y, d.q * 3)) A.push('El periodo todavía no ha terminado (acaba el ' + diaTxt(finMes(d.y, d.q * 3)) + ').');
+  if (d.diseno) I.push('Diseño de registro ' + d.diseno.version + '. ' + d.diseno.estado + '. La validación oficial la hace la AEAT al importar.');
+  if (!E.length) { try { if (/[^\x20-\xFF]/.test(ficheroMod(d))) E.push('Hay caracteres que no caben en el fichero.'); } catch(e) { E.push('Estructura del fichero: ' + e.message); } }
+  return { E, A, I };
+}
+function estadoMod(d, v){
+  if (presDe(d.m, d.y, d.periodo)) return ['ok', 'Presentado'];
+  if (hoyDia() <= finMes(d.y, d.q * 3)) return ['dim', 'Periodo sin terminar'];
+  if (!d.regs.some(x => x.lineas.length)) return ['dim', 'Sin datos'];
+  if ((d.g.ficheros || []).length) return ['warn', 'Fichero generado, sin presentar'];
+  return v.E.length ? ['bad', 'Con errores'] : ['warn', 'Listo para generar'];
+}
+// ---- impreso en formato AEAT ----
+function impreso(d){
+  const f = (t, cajas, o) => '<div class="of-r' + (o && o.tot ? ' tot' : '') + (o && o.na ? ' na' : '') + '"><div class="of-d">' + t + '</div>' + cajas.map(c => '<div class="of-c">' + c[0] + '</div><div class="of-v' + (c[2] ? ' p' : '') + '">' + c[1] + '</div>').join('') + '</div>';
+  const n = c => cE(c).replace('\u00A0€', ''), s = t => '<div class="of-s">' + t + '</div>';
+  const TT = { tot: 1 }, NA = { na: 1 }; let h = '', tit, col, pie = '';
+  if (d.m === '303') {
+    const K = d.k.C, x = c => [c, n(K['c' + c])]; tit = ['Impuesto sobre el Valor Añadido', 'Autoliquidación'];
+    h = s('IVA devengado · Régimen general') +
+      f('Base imponible, tipo y cuota al 4 %', [x('01'), ['02', '4,00', 1], x('03')]) + f('Base imponible, tipo y cuota al 10 %', [x('04'), ['05', '10,00', 1], x('06')]) + f('Base imponible, tipo y cuota al 21 %', [x('07'), ['08', '21,00', 1], x('09')]) +
+      f('Adquisiciones intracomunitarias, inversión del sujeto pasivo, modificaciones y recargo de equivalencia', [['10-26', '0,00']], NA) + f('Total cuota devengada', [x('27')], TT) +
+      s('IVA deducible') + f('Cuotas soportadas en operaciones interiores corrientes', [x('28'), x('29')]) + f('Cuotas soportadas en operaciones interiores con bienes de inversión', [x('30'), x('31')]) +
+      f('Importaciones, intracomunitarias, rectificación de deducciones, REAGP y regularizaciones', [['32-44', '0,00']], NA) + f('Total a deducir', [x('45')], TT) + f('Resultado régimen general (27 − 45)', [x('46')], TT) +
+      s('Resultado') + f('Suma de resultados (46 + 58 + 76)', [x('64')]) + f('Atribuible a la Administración del Estado', [['65', '100 %', 1], x('66')]) +
+      f('Cuotas a compensar pendientes de periodos anteriores', [x('110')]) + f('Cuotas a compensar de periodos anteriores aplicadas en este periodo', [x('78')]) + f('Cuotas pendientes para periodos posteriores (110 − 78)', [x('87')]) +
+      (d.rect ? f('Rectificativa: ajuste por discrepancia de criterio administrativo', [x('108')]) : '') + f('Resultado de la autoliquidación (66 + 77 − 78 + 68 + 108)', [x('69')]) +
+      (d.rect ? f('Rectificativa: ingresado por la anterior / devuelto por la anterior / devolución de ingresos indebidos', [x('70'), x('109'), x('111')]) : '') + f('Resultado', [x('71')], TT);
+  } else if (d.m === '130') {
+    const c = d.calc, x = k => [k, n(m130C(c['c' + k]))]; tit = ['Impuesto sobre la Renta de las Personas Físicas', 'Actividades económicas en estimación directa · Pago fraccionado'];
+    h = s('I. Actividades económicas en estimación directa (datos acumulados desde el 1 de enero)') + f('Ingresos computables', [x('01')]) + f('Gastos fiscalmente deducibles', [x('02')]) + f('Rendimiento neto (01 − 02)', [x('03')], TT) +
+      f('20 por 100 de la casilla 03, si es positiva', [x('04')]) + f('A deducir: de los trimestres anteriores (07 positivas − 16)', [x('05')]) + f('A deducir: retenciones e ingresos a cuenta soportados', [x('06')]) + f('Pago fraccionado previo del trimestre (04 − 05 − 06)', [x('07')], TT) +
+      s('II. Actividades agrícolas, ganaderas, forestales y pesqueras') + f('No procede', [['08-11', '0,00']], NA) +
+      s('III. Total liquidación') + f('Suma de pagos fraccionados previos (07 + 11; si es negativa, cero)', [x('12')], TT) + f('Minoración del artículo 110.3 c) del Reglamento', [x('13')]) + f('Diferencia (12 − 13)', [x('14')]) +
+      f('Resultados negativos de trimestres anteriores', [x('15')]) + f('Adquisición o rehabilitación de la vivienda habitual', [x('16')]) + f('Total (14 − 15 − 16)', [x('17')], TT) + f('Resultado de las anteriores autoliquidaciones del mismo periodo (complementaria)', [x('18')]) + f('Resultado de la autoliquidación (17 − 18)', [x('19')], TT);
+  } else {
+    const V = d.k.V, x = c => [c, n(V[c])]; tit = ['Impuesto sobre el Valor Añadido', 'Declaración-resumen anual'];
+    h = s('IVA devengado · Régimen general') + f('Régimen ordinario 4 %: base y cuota', [x('01'), x('02')]) + f('Régimen ordinario 10 %: base y cuota', [x('03'), x('04')]) + f('Régimen ordinario 21 %: base y cuota', [x('05'), x('06')]) + f('Total bases y cuotas IVA', [x('33'), x('34')], TT) + f('Total cuotas IVA y recargo de equivalencia', [x('47')], TT) +
+      s('IVA deducible · Operaciones interiores corrientes') + f('4 %: base y cuota', [x('190'), x('191')]) + f('10 %: base y cuota', [x('603'), x('604')]) + f('21 %: base y cuota', [x('605'), x('606')]) + f('Total corrientes', [x('48'), x('49')], TT) +
+      s('IVA deducible · Operaciones interiores de bienes de inversión') + f('4 %: base y cuota', [x('196'), x('197')]) + f('10 %: base y cuota', [x('611'), x('612')]) + f('21 %: base y cuota', [x('613'), x('614')]) + f('Total bienes de inversión', [x('50'), x('51')], TT) +
+      f('Suma de deducciones', [x('64')], TT) + f('Resultado régimen general (47 − 64)', [x('65')], TT) +
+      s('Resultado de la liquidación anual') + f('Suma de resultados', [x('84')]) + f('Compensación de cuotas del ejercicio anterior', [x('85')]) + f('Resultado de la liquidación (84 − 85)', [x('86')], TT) +
+      s('Resultado de las liquidaciones') + f('Total resultados a ingresar en las autoliquidaciones del ejercicio', [x('95')]) + f('Resultado del último periodo: a compensar / a devolver', [x('97'), x('98')]) + f('Cuotas pendientes de compensación generadas en el ejercicio', [x('662')]) +
+      s('Volumen de operaciones') + f('Operaciones en régimen general', [x('99')]) + f('Operaciones exentas sin derecho a deducción', [x('105')]) + f('Total volumen de operaciones', [x('108')], TT);
+  }
+  if (d.m !== '390') pie = '<div class="of-pie">Tipo de declaración: <b>' + escH(TIPOS_DECL[d.m][d.tipo] || d.tipo) + '</b>' + (d.g.rect ? ' · <b>' + (d.m === '130' ? 'Complementaria' : 'Rectificativa') + '</b> de ' + escH(d.justAnterior || '—') : '') + '</div>';
+  return '<div class="of of' + d.m + '"><div class="of-top"><div class="of-ag">Agencia Tributaria<small>sede.agenciatributaria.gob.es</small></div><div class="of-tit">' + tit[0] + '<small>' + tit[1] + '</small></div><div class="of-mod">Modelo<b>' + d.m + '</b></div></div>' +
+    '<div class="of-id"><div><small>NIF</small>' + escH(d.decl.nif || '—') + '</div><div class="g"><small>Apellidos y nombre</small>' + escH(d.decl.apellidos + ', ' + d.decl.nombre) + '</div><div><small>Ejercicio</small>' + d.year + '</div><div><small>Periodo</small>' + d.periodo + '</div></div>' +
+    h + pie + '<div class="of-av">BORRADOR de appIVAAGN · No es el impreso oficial ni sirve para presentar</div></div>';
+}
+// ---- pantallas ----
+const modSel = { ej: 0, q: 0, paso: 1, rev: '' };
+const PASOS_MOD = ['Casillas', 'Datos de la declaración', 'Validación', 'Fichero y Sede', 'Presentación'];
+const MOD_TABS = { mpanel: null, m303: '303', m130: '130', m390: '390' };
+function modPeriodo(){ // por defecto, el último trimestre terminado
+  if (modSel.ej) return;
+  const h = new Date(), q = Math.floor(h.getMonth() / 3);
+  modSel.ej = q ? h.getFullYear() : h.getFullYear() - 1; modSel.q = q || 4;
+}
+const chipMod = e => '<span class="mchip est-' + e[0] + '">' + e[1] + '</span>';
+function selPeriodo(conQ){
+  const ys = new Set(aniosDisponibles()); ys.add(modSel.ej); ys.add(new Date().getFullYear() - 1);
+  return '<div class="pfilter"><div class="pf-row"><span class="pf-t">Ejercicio</span><select data-mej>' + [...ys].sort((a, b) => b - a).map(y => '<option' + (y === modSel.ej ? ' selected' : '') + '>' + y + '</option>').join('') + '</select>' +
+    (conQ ? '<div class="seg">' + [1,2,3,4].map(q => '<button data-mq="' + q + '"' + (q === modSel.q ? ' class="on"' : '') + '>' + q + 'T</button>').join('') + '</div>' : '') + '<span class="pf-info" style="margin:0">Periodo de esta declaración, independiente de la barra «Periodo de cálculo» de los datos.</span></div></div>';
+}
+function pintarModelos(){
+  const el = $('modCuerpo'); if (!el || !(activeTab in MOD_TABS)) return;
+  modPeriodo();
+  try { el.innerHTML = MOD_TABS[activeTab] ? pagModelo(MOD_TABS[activeTab]) : pagPanel(); }
+  catch(e) { console.error(e); el.innerHTML = '<div class="alert bad">No se ha podido calcular el modelo: ' + escH(e.message) + '</div>'; }
+}
+const RES_CAS = { '303': 'c71', '130': 'c19', '390': 'c86' }; // en el resumen, lo presentado manda sobre el cálculo de hoy
+function pagPanel(){
+  const y = modSel.ej, fila = (m, q) => {
+    const d = datosMod(m, y, q), v = validarMod(d), e = estadoMod(d, v), p = presDe(m, y, d.periodo), hoy = hoyDia(), lim = plazoQ(y, q), sin = e[1] === 'Sin datos' || e[1] === 'Periodo sin terminar';
+    const pl = p || hoy <= finMes(y, q * 3) ? diaTxt(lim) : hoy > lim ? '<span class="est-bad">' + diaTxt(lim) + ' · vencido</span>' : '<span class="est-warn">' + diaTxt(lim) + ' · ' + (lim - hoy) + ' día(s)</span>';
+    return '<tr><td><b>' + m + '</b> · ' + (m === '390' ? 'anual' : q + 'T') + '</td><td style="text-align:left">' + chipMod(e) + '</td><td>' + pl + '</td><td class="hl">' + (sin ? '—' : cE(p && p[RES_CAS[m]] !== undefined ? p[RES_CAS[m]] : d.result)) + '</td><td>' + (p ? (p.fecha ? diaTxt(fechaDia(p.fecha)) : 'sin fecha') + (p.just ? '<br><small>' + escH(p.just) + '</small>' : '') : '—') + '</td><td><button class="sm" data-mir="' + m + '" data-q="' + q + '">Abrir</button></td></tr>';
+  };
+  return '<h2 class="mtit">Modelos de la AEAT <small>' + escH(NOTARIAS[NOT].nombre) + ' · ' + y + '</small></h2>' + selPeriodo(false) +
+    '<table class="mpan"><tr><th>Modelo</th><th style="text-align:left">Estado</th><th>Plazo</th><th>Resultado</th><th>Presentado</th><th></th></tr>' + [1,2,3,4].map(q => fila('303', q) + fila('130', q)).join('') + fila('390', 4) + '</table>' +
+    '<p class="mnota">Los informes que se importan (soportado, repercutido, gastos e ingresos) permiten calcular el 303, el 130 y el 390. Las retenciones (111, 115, 180, 190) y las operaciones con terceros (347) necesitan datos que esos informes no separan.</p>';
+}
+function pagModelo(m){
+  const d = datosMod(m, modSel.ej, m === '390' ? 4 : modSel.q), v = validarMod(d), p = presDe(m, d.y, d.periodo), P = modSel.paso, g = d.g, D = d.decl;
+  const inp = (k, l, val, o) => '<label>' + l + '<input data-k="' + k + '" value="' + escH(val === undefined || val === null ? '' : val) + '" ' + (o || '') + '></label>';
+  const imp = (k, l) => inp(k, l, g[k] === undefined ? '' : String(g[k]).replace('.', ','), 'inputmode="decimal" placeholder="0,00"');
+  const chk = (k, l, val) => '<label class="ck"><input type="checkbox" data-k="' + k + '"' + (val ? ' checked' : '') + '> ' + l + '</label>';
+  let h;
+  if (P === 1) h = '<div class="of-hoja">' + impreso(d) + '</div><div class="btns"><button class="primary" data-ma="imprimir">🖨 Imprimir borrador / PDF</button>' + MOD_INFO[m].tabs.map(t => '<button data-mdat="' + t + '">Ver datos: ' + TAB_TXT[t] + '</button>').join('') + '</div>';
+  else if (P === 2) {
+    h = '<div class="mform"><fieldset><legend>Declarante</legend><div class="mf-g">' + inp('d.apellidos', 'Apellidos', D.apellidos, 'maxlength="60"') + inp('d.nombre', 'Nombre', D.nombre, 'maxlength="20"') + inp('d.iban', 'IBAN (domiciliar o devolución)', D.iban, 'maxlength="42" spellcheck="false"') + '</div><p class="mnota">NIF: <b>' + escH(D.nif || 'sin indicar') + '</b>, se cambia arriba junto al nombre de la empresa.</p>' +
+      (m === '130' ? '' : chk('d.redeme', 'Inscrito en el REDEME (devolución mensual)', D.redeme) + chk('d.caja', 'Régimen especial del criterio de caja', D.caja) + (m === '303' ? chk('d.sii', 'Lleva los libros por el SII voluntariamente', D.sii) : '') + chk('d.exon390', 'Exonerado de presentar el 390', D.exon390)) + '</fieldset>';
+    if (m === '390') h += '<fieldset><legend>Actividad y volumen</legend><div class="mf-g">' + inp('d.actDesc', 'Actividad principal', D.actDesc, 'maxlength="40"') + inp('d.actCod', 'Código (036)', D.actCod, 'maxlength="3"') + inp('d.actEpi', 'Epígrafe IAE', D.actEpi, 'maxlength="4"') + imp('c105', 'Casilla 105 · exentas sin derecho a deducción') + '</div><p class="mnota">Actividad propuesta: profesionales (A05), notarios (733). Compruébala con tu censo.</p>' + chk('decl347', 'Presenta declaración anual de operaciones con terceros (347)', g.decl347) + '</fieldset>';
+    else h += '<fieldset><legend>Tipo de declaración</legend><label><select data-k="tipo"><option value="">Automático: ' + TIPOS_DECL[m][d.tipoPropuesto] + '</option>' + Object.keys(TIPOS_DECL[m]).map(k => '<option value="' + k + '"' + (g.tipo === k ? ' selected' : '') + '>' + TIPOS_DECL[m][k] + '</option>').join('') + '</select></label></fieldset>';
+    if (m === '303') h += '<fieldset><legend>Saldo a compensar de periodos anteriores</legend>' + (d.q > 1 ? chk('auto', 'Tomarlo del trimestre anterior (' + (d.k.ant ? cE(d.k.ant.v) + ', ' + d.k.ant.src : 'ahora escrito a mano') + ')', g.auto !== false) : '') + '<div class="mf-g">' + imp('c110', 'Casilla 110' + (d.q > 1 ? ' a mano' : '')) + '</div>' + (d.q === 4 ? chk('devolucion', 'Solicitar la devolución en el 4T', g.devolucion) : '') + '</fieldset>';
+    const nr = m === '130' ? 'Complementaria' : m === '303' ? 'Rectificativa' : 'Sustitutiva';
+    h += '<fieldset><legend>' + nr + '</legend>' + chk('rect', 'Es ' + nr.toLowerCase() + ' de otra ya presentada del mismo periodo', g.rect) + '<div class="mf-g">' + inp('justAnterior', 'Nº de justificante anterior (13 cifras)', g.justAnterior || (p && p.just) || '', 'maxlength="13"') +
+      (m === '130' ? imp('c18', 'Casilla 18 · resultado de la anterior') : m === '303' ? imp('c70', 'Casilla 70 · ingresado antes') + imp('c109', 'Casilla 109 · devuelto antes') + imp('c108', 'Casilla 108 · discrepancia de criterio') + imp('c111', 'Casilla 111 · ingresos indebidos') : '') + '</div>' +
+      (m === '303' ? '<label>Motivo<select data-k="motivoRect"><option value="">Rectificaciones</option><option value="D"' + (g.motivoRect === 'D' ? ' selected' : '') + '>Discrepancia de criterio administrativo</option></select></label>' : '') + '</fieldset><div id="modMsg"></div><div class="btns"><button class="primary" data-ma="guardar">Guardar y recalcular</button></div></div>';
+  } else if (P === 3) {
+    const l = (a, c, t) => a.length ? '<div class="alert ' + c + '"><b>' + t + ' (' + a.length + ')</b><ul class="mlis">' + a.map(x => '<li>' + escH(x) + '</li>').join('') + '</ul></div>' : '';
+    h = (v.E.length ? '' : '<div class="alert ok">✓ Sin errores: el fichero se puede generar.</div>') + l(v.E, 'bad', 'Errores que impiden generar el fichero') + l(v.A, 'warn', 'Advertencias') + l(v.I, 'inf', 'Información') +
+      '<div class="btns">' + d.regs.filter(x => x.huecos.length || x.desc.length).map(x => '<button data-mdat="' + x.tab + '">Ir a ' + TAB_TXT[x.tab] + '</button>').join('') + '</div>';
+  } else if (P === 4) {
+    const u = (g.ficheros || []).slice(-1)[0], clave = m + d.y + d.periodo + NOT + v.A.join();
+    h = '<table class="mpan"><tr><td>Fichero</td><td><b>' + escH(nombreFich(d)) + '</b></td></tr><tr><td>Diseño de registro</td><td style="white-space:normal">' + (d.diseno ? d.diseno.version + ' · ' + d.diseno.estado : 'sin diseño para ' + d.y) + '</td></tr><tr><td>Resultado</td><td class="hl">' + cE(d.result) + '</td></tr></table>' +
+      (v.E.length ? '<div class="alert bad">Hay ' + v.E.length + ' error(es). Corrígelos en el paso 3 antes de generar el fichero.</div>' : (v.A.length ? '<label class="ck"><input type="checkbox" data-mrev' + (modSel.rev === clave ? ' checked' : '') + '> He revisado las ' + v.A.length + ' advertencia(s) del paso 3</label>' : '')) +
+      '<div class="btns"><button class="primary" data-ma="fichero"' + (v.E.length || (v.A.length && modSel.rev !== clave) ? ' disabled' : '') + '>⬇ Generar fichero AEAT</button>' + (u ? '<button data-ma="otra">Descargar otra vez el del ' + new Date(u.at).toLocaleString('es-ES') + '</button>' : '') + '<a class="mbtn" href="' + MOD_INFO[m].sede + '" target="_blank" rel="noopener noreferrer">Abrir la Sede de la AEAT ↗</a></div>' +
+      '<ol class="mpasos"><li>Genera el fichero y abre el formulario del Modelo ' + m + ' en la Sede con certificado, DNIe o Cl@ve.</li><li>Indica NIF, ejercicio ' + d.y + (m === '390' ? '' : ' y periodo ' + d.periodo) + ', pulsa «Importar» y elige el fichero.</li><li>Pulsa «Validar» y compara las casillas con el borrador.</li><li>Firma y envía desde la Sede, guarda el justificante y anótalo en el paso 5.</li></ol><p class="mnota">Generar el fichero no presenta nada ni marca la declaración como presentada.</p>';
+    modSel.clave = clave;
+  } else h = (p ? '<div class="alert ok">✓ Presentado' + (p.fecha ? ' el ' + diaTxt(fechaDia(p.fecha)) : '') + (p.just ? ' · justificante ' + escH(p.just) : '') + (p.csv ? ' · CSV ' + escH(p.csv) : '') + ' <button data-ma="anular">Quitar este registro</button></div>' : '') +
+    '<div class="mform"><fieldset><legend>Justificante de la Sede</legend><div class="mf-g">' + inp('fecha', 'Fecha de presentación', diaISO(hoyDia()), 'type="date"') + inp('just', 'Nº de justificante (13 cifras)', '', 'maxlength="13"') + inp('csv', 'Código seguro de verificación (CSV)', '', 'maxlength="20" spellcheck="false"') + '</div><p class="mnota">Se guardan las casillas tal como están ahora, con resultado <b>' + cE(d.result) + '</b>.' + (m === '130' ? ' También pasa al registro de pagos fraccionados, que alimenta la casilla 05.' : m === '303' ? ' El saldo a compensar pasa al trimestre siguiente.' : '') + '</p></fieldset><div id="modMsg"></div><div class="btns"><button class="primary" data-ma="presentar">Registrar la presentación</button></div></div>';
+  const hist = (g.hist || []).slice(-8).reverse();
+  return '<h2 class="mtit">' + MOD_INFO[m].tit + ' <small>' + MOD_INFO[m].sub + '</small> ' + chipMod(estadoMod(d, v)) + '</h2>' + selPeriodo(m !== '390') +
+    (v.E.length && P < 3 ? '<div class="alert bad">⚠ ' + v.E.length + ' error(es) por resolver: ' + escH(v.E[0]) + ' <button data-mp="3">Ver validación</button></div>' : '') +
+    '<div class="mpasosbar">' + PASOS_MOD.map((t, i) => '<button data-mp="' + (i + 1) + '"' + (i + 1 === P ? ' class="on"' : '') + '>' + (i + 1) + '. ' + t + (i === 2 && v.E.length ? ' ⚠' : '') + '</button>').join('') + '</div>' + h +
+    (hist.length ? '<details class="mnota"><summary>Historial de esta declaración</summary>' + hist.map(x => '<div>' + new Date(x.at).toLocaleString('es-ES') + ' · ' + escH(x.t) + '</div>').join('') + '</details>' : '');
+}
+const numCampo = s => { let t = String(s).trim().replace(/[€\s]/g, ''); if (t === '') return undefined; if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.'); return /^-?\d+(\.\d+)?$/.test(t) ? r2p(+t) : NaN; };
+const msgMod = t => { $('modMsg').innerHTML = '<div class="alert bad">' + t + '</div>'; };
+function bajar(nombre, texto){
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([v336Bytes(texto)], { type: 'application/octet-stream' })); a.download = nombre;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+async function accionMod(acc, b){
+  const m = MOD_TABS[activeTab], d = datosMod(m, modSel.ej, m === '390' ? 4 : modSel.q), y = d.y, p = d.periodo, val = {};
+  document.querySelectorAll('#modCuerpo [data-k]').forEach(e => { val[e.dataset.k] = e.type === 'checkbox' ? e.checked : e.value.trim(); });
+  if (acc === 'imprimir') {
+    let s = $('pageOrientStyle'); if (!s) { s = document.createElement('style'); s.id = 'pageOrientStyle'; document.head.appendChild(s); }
+    s.textContent = '@page{size:A4 portrait;margin:12mm}';
+    $('aeatPrint').className = ''; $('aeatPrint').innerHTML = impreso(d);
+    document.body.classList.remove('print-solo'); document.body.classList.add('print-aeat'); window.print(); return;
+  }
+  if (acc === 'guardar') {
+    const D = Object.assign({}, (cfg.modelos && cfg.modelos.decl) || {}, { revisado: true }), G = {};
+    for (const k in val) {
+      if (k.startsWith('d.')) D[k.slice(2)] = val[k];
+      else if (/^c\d+$/.test(k)) { const n = numCampo(val[k]); if (Number.isNaN(n) || (n < 0 && k !== 'c108')) return msgMod('Importe no válido en la casilla ' + k.slice(1) + '.'); G[k] = n; }
+      else G[k] = val[k];
+    }
+    if (!D.apellidos || !D.nombre) return msgMod('Escribe los apellidos y el nombre.');
+    D.iban = v336Ibannorm(D.iban); if (D.iban && !v336IbanValido(D.iban)) return msgMod('El IBAN no es válido: revisa los dígitos de control.');
+    if (D.actCod) D.actCod = D.actCod.toUpperCase();
+    if (!cfg.modelos) cfg.modelos = {};
+    cfg.modelos.decl = D; modSet(m, y, p, G); modHist(m, y, p, 'Datos de la declaración guardados'); modSel.paso = 3; pintarModelos(); return;
+  }
+  if (acc === 'fichero') {
+    const v = validarMod(d); if (v.E.length || (v.A.length && modSel.rev !== modSel.clave)) return pintarModelos();
+    const txt = ficheroMod(d), n = nombreFich(d);
+    bajar(n, txt);
+    modSet(m, y, p, { ficheros: (d.g.ficheros || []).concat([{ at: new Date().toISOString(), n, diseno: d.diseno.version, r: d.result, sha: await v336Huella(v336Bytes(txt)), txt }]).slice(-5) });
+    modHist(m, y, p, 'Fichero ' + n + ' generado · resultado ' + cE(d.result)); pintarModelos(); return;
+  }
+  if (acc === 'otra') { const u = d.g.ficheros.slice(-1)[0]; bajar(u.n, u.txt); return; }
+  if (acc === 'presentar') {
+    const f = fechaDia(val.fecha); if (f === null || f > hoyDia()) return msgMod('Indica una fecha de presentación válida, no posterior a hoy.');
+    if (!/^\d{13}$/.test(val.just)) return msgMod('El nº de justificante debe tener 13 cifras.');
+    const v = validarMod(d);
+    const ok = await preguntar('Registrar el Modelo ' + m + ' · ' + p + ' ' + y, (v.E.length ? '<div class="alert bad">⚠ Hay ' + v.E.length + ' error(es) sin resolver: las casillas de la aplicación pueden no ser las que presentaste.</div>' : '') + 'Quedará como presentado con el justificante <b>' + val.just + '</b> y resultado <b>' + cE(d.result) + '</b>.', [{ t: 'Cancelar', v: null }, { t: 'Registrar', v: 'si' }]);
+    if (!ok) return;
+    const ant = d.g.presentada;
+    modSet(m, y, p, { presentada: Object.assign(casillasDe(d), { fecha: val.fecha, just: val.just, csv: val.csv.toUpperCase(), tipo: d.tipo, rect: !!d.g.rect }), anteriores: ant ? (d.g.anteriores || []).concat([ant]) : d.g.anteriores });
+    // en una complementaria lo ingresado del trimestre es el total (c.17), no solo la diferencia
+    if (m === '130') { setPago(y, d.q, { c07: d.calc.c07, c16: d.calc.c16, c19: d.calc.c17, fecha: val.fecha, just: val.just, origen: 'calculo' }); }
+    modHist(m, y, p, 'Presentación registrada · justificante ' + val.just); renderTodo(); return;
+  }
+  if (acc === 'anular') {
+    if (!await preguntar('Quitar el registro de presentación', 'El Modelo ' + m + ' · ' + p + ' ' + y + ' dejará de constar como presentado en la aplicación.' + (m === '130' ? ' También se borra del registro de pagos fraccionados.' : '') + ' No afecta a lo presentado en la AEAT.', [{ t: 'Cancelar', v: null }, { t: 'Quitar', v: 'si', bad: true }])) return;
+    modSet(m, y, p, { presentada: undefined });
+    if (m === '130' && cfg.pagos130 && cfg.pagos130[y]) { delete cfg.pagos130[y][p]; if (!Object.keys(cfg.pagos130[y]).length) delete cfg.pagos130[y]; saveCfg(cfg); }
+    modHist(m, y, p, 'Registro de presentación quitado'); renderTodo();
+  }
+}
+$('modCuerpo').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return; const D = b.dataset;
+  if (D.ma) { accionMod(D.ma, b).catch(x => avisoTop('bad', '⚠ ' + escH(x.message))); return; }
+  if (D.mq) modSel.q = +D.mq;
+  else if (D.mp) modSel.paso = +D.mp;
+  else if (D.mir) { modSel.q = +D.q; modSel.paso = 1; setTab('m' + D.mir); return; }
+  else if (D.mdat) { cambiarFiltro({ modo: MOD_TABS[activeTab] === '390' ? 'A' : 'T' + modSel.q, ej: String(modSel.ej), acum130: true }); setTab(D.mdat); return; }
+  else return;
+  pintarModelos();
+});
+$('modCuerpo').addEventListener('change', e => {
+  if (e.target.matches('[data-mej]')) { modSel.ej = +e.target.value; pintarModelos(); }
+  else if (e.target.matches('[data-mrev]')) { modSel.rev = e.target.checked ? modSel.clave : ''; pintarModelos(); }
+});
+window.__pintarModelos = pintarModelos;
+
 // v3.2: estado inicial de la notaria activa (los registros llegan después, desde IndexedDB)
 cargarCamposSeries();
 pintarNotaria();
 renderPagos130();
+pintarModelos();
 })();
 </script>
 </body>

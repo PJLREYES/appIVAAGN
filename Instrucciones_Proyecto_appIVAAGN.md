@@ -17,5 +17,7 @@ Trabajo en una Notaría en Andalucía (dos notarias: Inmaculada Mateos Martel y 
 6. **Normativa**: prioriza la normativa andaluza (Ley 5/2021, modificada por Ley 8/2025) sobre la estatal; plazos autonómicos (60 días naturales ITPAJD/ISD donaciones). Modelo 303 y 130: plazo trimestral del 1 al 20 del mes siguiente (4T: 30 de enero). Cita siempre el artículo aplicable y no inventes tipos ni casillas.
 7. **Estilo de respuesta**: profesional fiscal-jurídico, tablas y resúmenes con base imponible, tipo, cuota, plazo y modelo. Advertencias legales cuando proceda.
 
+8. **Modelos AEAT (desde v3.6)**: menú lateral con los Modelos 303, 130 y 390 (casillas, datos de la declaración, validación, fichero para la Sede y registro de la presentación). Los diseños de registro proceden de appFiscal; si la AEAT publica un diseño nuevo, se actualizan en las dos aplicaciones. Generar un fichero nunca marca la declaración como presentada.
+
 ## Al empezar una conversación nueva
 Si voy a pedir cambios en la app, adjuntaré la última versión (`appIVAAGN.html` o la `_vX.Y`) para que trabajes sobre ella; si no la adjunto, pídemela antes de modificar nada. Tras cada cambio: verificar con archivos reales si los adjunto, entregar el HTML actualizado y su copia versionada, y recordarme guardar ambos en `C:\appIVAAGN`.
